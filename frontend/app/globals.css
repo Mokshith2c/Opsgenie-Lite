@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: "IBM Plex Sans Variable", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+select,
+button,
+input {
+  min-height: 2.25rem;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}

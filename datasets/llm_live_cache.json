@@ -1,0 +1,217 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "recorded_at": "2026-12-10T18:38:24.823461+00:00",
+  "scenarios": [
+    {
+      "scenario": "cooling_failure",
+      "target": "sim-db-01",
+      "expected": [
+        "cooling_failure"
+      ],
+      "predicted": "cooling_failure",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "api_or_loop_error (BadRequestError)",
+      "confidence": 0.97,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "find_similar_incidents",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "fan_failure",
+      "target": "sim-web-01",
+      "expected": [
+        "fan_failure"
+      ],
+      "predicted": "fan_failure",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.959,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "disk_failing",
+      "target": "sim-worker-01",
+      "expected": [
+        "disk_failing"
+      ],
+      "predicted": "disk_failing",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.97,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "cpu_saturation",
+      "target": "sim-api-01",
+      "expected": [
+        "cpu_saturation"
+      ],
+      "predicted": "cpu_saturation",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.929,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "memory_leak",
+      "target": "sim-cache-01",
+      "expected": [
+        "memory_pressure",
+        "memory_leak"
+      ],
+      "predicted": "memory_pressure",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.918,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "disk_pressure",
+      "target": "sim-worker-01",
+      "expected": [
+        "disk_pressure"
+      ],
+      "predicted": "disk_pressure",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.899,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "find_similar_incidents",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "network_congestion",
+      "target": "sim-web-01",
+      "expected": [
+        "network_congestion"
+      ],
+      "predicted": "healthy",
+      "matched": false,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.95,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "find_similar_incidents",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "cascading_db_slowdown",
+      "target": "sim-db-01",
+      "expected": [
+        "cascading_db_slowdown"
+      ],
+      "predicted": "cascading_db_slowdown",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "rate_limit (RateLimitError)",
+      "confidence": 0.958,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    },
+    {
+      "scenario": "healthy",
+      "target": "sim-web-01",
+      "expected": [
+        "healthy"
+      ],
+      "predicted": "healthy",
+      "matched": true,
+      "analysis_method": "deterministic_fallback",
+      "fallback_triggered": true,
+      "evidence_validation_failed": false,
+      "analysis_error": "api_or_loop_error (BadRequestError)",
+      "confidence": 0.95,
+      "llm_narrative": null,
+      "tools_used": [
+        "get_machine_snapshot",
+        "get_rack_status",
+        "get_dependency_impact",
+        "get_cross_machine_correlations",
+        "find_similar_incidents",
+        "lookup_runbook"
+      ]
+    }
+  ]
+}

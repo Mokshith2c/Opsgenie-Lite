@@ -1,0 +1,6627 @@
+[
+ {
+  "incident_id": "hist-0001",
+  "opened_at": "2025-01-06T09:00:00+00:00",
+  "hostname": "srv-api-05",
+  "rack": "rack-d",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 89.5,
+   "cpu_percent": 63.4,
+   "ram_percent": 44.3,
+   "disk_percent": 40.6,
+   "fan_rpm": 474.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 80,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0002",
+  "opened_at": "2025-01-07T18:00:00+00:00",
+  "hostname": "srv-worker-01",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 63.5,
+   "cpu_percent": 92.2,
+   "ram_percent": 90.6,
+   "disk_percent": 51.2,
+   "fan_rpm": 5206.6,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 2
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 61,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0003",
+  "opened_at": "2025-01-09T03:00:00+00:00",
+  "hostname": "srv-cache-17",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 63.9,
+   "cpu_percent": 91.7,
+   "ram_percent": 44.0,
+   "disk_percent": 37.3,
+   "fan_rpm": 6024.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0004",
+  "opened_at": "2025-01-10T10:00:00+00:00",
+  "hostname": "srv-database-19",
+  "rack": "rack-a",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 62.5,
+   "cpu_percent": 72.2,
+   "ram_percent": 76.5,
+   "disk_percent": 57.5,
+   "fan_rpm": 5073.5,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 54,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0005",
+  "opened_at": "2025-01-11T16:00:00+00:00",
+  "hostname": "srv-api-03",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 61.4,
+   "cpu_percent": 94.8,
+   "ram_percent": 52.3,
+   "disk_percent": 44.6,
+   "fan_rpm": 4802.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 22,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0006",
+  "opened_at": "2025-01-13T05:00:00+00:00",
+  "hostname": "srv-worker-19",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 55.9,
+   "cpu_percent": 85.4,
+   "ram_percent": 88.2,
+   "disk_percent": 42.9,
+   "fan_rpm": 5367.0,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 66,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0007",
+  "opened_at": "2025-01-14T03:00:00+00:00",
+  "hostname": "srv-database-18",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 84.5,
+   "ram_percent": 81.9,
+   "disk_percent": 51.8,
+   "fan_rpm": null,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 45,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0008",
+  "opened_at": "2025-01-15T17:00:00+00:00",
+  "hostname": "srv-worker-14",
+  "rack": "rack-a",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 53.4,
+   "cpu_percent": 98.2,
+   "ram_percent": 89.7,
+   "disk_percent": 56.0,
+   "fan_rpm": 5591.5,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 3
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 57,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0009",
+  "opened_at": "2025-01-16T22:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 48.4,
+   "cpu_percent": 38.0,
+   "ram_percent": 37.0,
+   "disk_percent": 94.7,
+   "fan_rpm": 4485.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 23,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0010",
+  "opened_at": "2025-01-17T23:00:00+00:00",
+  "hostname": "srv-frontend-14",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 75.7,
+   "cpu_percent": 93.2,
+   "ram_percent": 42.0,
+   "disk_percent": 48.1,
+   "fan_rpm": 5723.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0011",
+  "opened_at": "2025-01-19T17:00:00+00:00",
+  "hostname": "srv-worker-27",
+  "rack": "rack-b",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 56.0,
+   "cpu_percent": 75.6,
+   "ram_percent": 59.0,
+   "disk_percent": 51.0,
+   "fan_rpm": 5294.0,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 50,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0012",
+  "opened_at": "2025-01-21T00:00:00+00:00",
+  "hostname": "srv-frontend-27",
+  "rack": "rack-b",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 52.9,
+   "cpu_percent": 43.1,
+   "ram_percent": 38.1,
+   "disk_percent": 54.1,
+   "disk_io_errors": 36,
+   "fan_rpm": 4016.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 101,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0013",
+  "opened_at": "2025-01-21T23:00:00+00:00",
+  "hostname": "srv-frontend-07",
+  "rack": "rack-b",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 45.8,
+   "cpu_percent": 35.0,
+   "ram_percent": 38.8,
+   "disk_percent": 96.7,
+   "fan_rpm": 4138.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0014",
+  "opened_at": "2025-01-23T12:00:00+00:00",
+  "hostname": "srv-database-03",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 82.7,
+   "cpu_percent": 86.4,
+   "ram_percent": 38.6,
+   "disk_percent": 46.3,
+   "fan_rpm": 5091.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0015",
+  "opened_at": "2025-01-24T20:00:00+00:00",
+  "hostname": "srv-database-22",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 92.6,
+   "cpu_percent": 54.8,
+   "ram_percent": 52.9,
+   "disk_percent": 51.6,
+   "fan_rpm": 510.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 79,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0016",
+  "opened_at": "2025-01-26T03:00:00+00:00",
+  "hostname": "srv-api-29",
+  "rack": "rack-b",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 47.8,
+   "cpu_percent": 35.2,
+   "ram_percent": 51.5,
+   "disk_percent": 58.5,
+   "disk_io_errors": 10,
+   "fan_rpm": 4377.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 87,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0017",
+  "opened_at": "2025-01-27T03:00:00+00:00",
+  "hostname": "srv-api-08",
+  "rack": "rack-c",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 65.8,
+   "ram_percent": 53.6,
+   "disk_percent": 53.1,
+   "fan_rpm": null,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 57,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0018",
+  "opened_at": "2025-01-28T18:00:00+00:00",
+  "hostname": "srv-database-27",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 52.4,
+   "cpu_percent": 89.7,
+   "ram_percent": 43.1,
+   "disk_percent": 62.2,
+   "fan_rpm": 5623.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0019",
+  "opened_at": "2025-01-29T19:00:00+00:00",
+  "hostname": "srv-api-22",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 71.5,
+   "cpu_percent": 93.2,
+   "ram_percent": 61.6,
+   "disk_percent": 30.5,
+   "fan_rpm": 5084.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 19,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0020",
+  "opened_at": "2025-01-30T23:00:00+00:00",
+  "hostname": "srv-api-15",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 98.3,
+   "ram_percent": 64.8,
+   "disk_percent": 47.0,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 13,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0021",
+  "opened_at": "2025-02-01T04:00:00+00:00",
+  "hostname": "srv-worker-25",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 80.0,
+   "cpu_percent": 85.8,
+   "ram_percent": 50.6,
+   "disk_percent": 52.2,
+   "fan_rpm": 212.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 73,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0022",
+  "opened_at": "2025-02-02T20:00:00+00:00",
+  "hostname": "srv-cache-04",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 64.9,
+   "cpu_percent": 88.6,
+   "ram_percent": 50.4,
+   "disk_percent": 30.6,
+   "fan_rpm": 6025.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 35,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0023",
+  "opened_at": "2025-02-04T05:00:00+00:00",
+  "hostname": "srv-worker-24",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 42.2,
+   "cpu_percent": 18.3,
+   "ram_percent": 44.9,
+   "disk_percent": 92.5,
+   "fan_rpm": 4404.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0024",
+  "opened_at": "2025-02-05T04:00:00+00:00",
+  "hostname": "srv-frontend-07",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 62.8,
+   "cpu_percent": 91.6,
+   "ram_percent": 83.8,
+   "disk_percent": 43.8,
+   "fan_rpm": 5710.8,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 25,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0025",
+  "opened_at": "2025-02-06T10:00:00+00:00",
+  "hostname": "srv-api-06",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 55.4,
+   "cpu_percent": 40.7,
+   "ram_percent": 35.3,
+   "disk_percent": 61.3,
+   "disk_io_errors": 46,
+   "fan_rpm": 4120.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 67,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0026",
+  "opened_at": "2025-02-08T01:00:00+00:00",
+  "hostname": "srv-api-12",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 60.0,
+   "ram_percent": 89.9,
+   "disk_percent": 44.0,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 47,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0027",
+  "opened_at": "2025-02-09T06:00:00+00:00",
+  "hostname": "srv-database-21",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 57.7,
+   "cpu_percent": 41.0,
+   "ram_percent": 92.7,
+   "disk_percent": 61.3,
+   "fan_rpm": 4816.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0028",
+  "opened_at": "2025-02-10T09:00:00+00:00",
+  "hostname": "srv-cache-16",
+  "rack": "rack-c",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 55.9,
+   "cpu_percent": 86.9,
+   "ram_percent": 58.4,
+   "disk_percent": 57.0,
+   "fan_rpm": 5490.0,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0029",
+  "opened_at": "2025-02-11T14:00:00+00:00",
+  "hostname": "srv-api-14",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 92.1,
+   "cpu_percent": 47.5,
+   "ram_percent": 53.2,
+   "disk_percent": 32.3,
+   "fan_rpm": 247.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 52,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0030",
+  "opened_at": "2025-02-12T22:00:00+00:00",
+  "hostname": "srv-database-07",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 56.2,
+   "cpu_percent": 35.8,
+   "ram_percent": 95.8,
+   "disk_percent": 57.4,
+   "fan_rpm": 4942.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 53,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0031",
+  "opened_at": "2025-02-14T04:00:00+00:00",
+  "hostname": "srv-frontend-05",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 95.0,
+   "cpu_percent": 74.4,
+   "ram_percent": 59.1,
+   "disk_percent": 34.3,
+   "fan_rpm": 8962.0,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 121,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0032",
+  "opened_at": "2025-02-15T12:00:00+00:00",
+  "hostname": "srv-database-27",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 45.8,
+   "cpu_percent": 45.2,
+   "ram_percent": 91.0,
+   "disk_percent": 38.7,
+   "fan_rpm": 4930.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0033",
+  "opened_at": "2025-02-16T22:00:00+00:00",
+  "hostname": "srv-frontend-11",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 52.9,
+   "cpu_percent": 23.5,
+   "ram_percent": 59.9,
+   "disk_percent": 94.8,
+   "fan_rpm": 4284.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 13,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0034",
+  "opened_at": "2025-02-18T10:00:00+00:00",
+  "hostname": "srv-database-28",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 53.5,
+   "cpu_percent": 95.6,
+   "ram_percent": 41.4,
+   "disk_percent": 60.4,
+   "fan_rpm": 6069.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0035",
+  "opened_at": "2025-02-19T08:00:00+00:00",
+  "hostname": "srv-worker-20",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 42.1,
+   "cpu_percent": 28.5,
+   "ram_percent": 53.4,
+   "disk_percent": 96.8,
+   "fan_rpm": 4032.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 42,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0036",
+  "opened_at": "2025-02-20T16:00:00+00:00",
+  "hostname": "srv-database-14",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 81.5,
+   "cpu_percent": 92.3,
+   "ram_percent": 38.1,
+   "disk_percent": 34.4,
+   "fan_rpm": 8728.0,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 126,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0037",
+  "opened_at": "2025-02-22T05:00:00+00:00",
+  "hostname": "srv-api-20",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 49.9,
+   "cpu_percent": 36.8,
+   "ram_percent": 95.6,
+   "disk_percent": 37.7,
+   "fan_rpm": 4608.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 23,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0038",
+  "opened_at": "2025-02-23T07:00:00+00:00",
+  "hostname": "srv-api-26",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 96.1,
+   "cpu_percent": 84.3,
+   "ram_percent": 40.6,
+   "disk_percent": 32.9,
+   "fan_rpm": 8853.3,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 105,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0039",
+  "opened_at": "2025-02-24T21:00:00+00:00",
+  "hostname": "srv-worker-26",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 52.1,
+   "cpu_percent": 91.1,
+   "ram_percent": 47.1,
+   "disk_percent": 53.5,
+   "fan_rpm": 5072.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0040",
+  "opened_at": "2025-02-25T23:00:00+00:00",
+  "hostname": "srv-database-06",
+  "rack": "rack-d",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 57.2,
+   "cpu_percent": 66.9,
+   "ram_percent": 82.1,
+   "disk_percent": 41.9,
+   "fan_rpm": 5948.2,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 57,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0041",
+  "opened_at": "2025-02-27T01:00:00+00:00",
+  "hostname": "srv-api-02",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 56.9,
+   "cpu_percent": 55.4,
+   "ram_percent": 52.5,
+   "disk_percent": 54.0,
+   "disk_io_errors": 34,
+   "fan_rpm": 3963.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 107,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0042",
+  "opened_at": "2025-02-28T10:00:00+00:00",
+  "hostname": "srv-api-18",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 78.4,
+   "cpu_percent": 96.4,
+   "ram_percent": 47.4,
+   "disk_percent": 47.3,
+   "fan_rpm": 6198.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 22,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0043",
+  "opened_at": "2025-03-01T17:00:00+00:00",
+  "hostname": "srv-api-19",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 92.9,
+   "cpu_percent": 91.5,
+   "ram_percent": 58.2,
+   "disk_percent": 47.6,
+   "fan_rpm": 7775.5,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 159,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0044",
+  "opened_at": "2025-03-02T22:00:00+00:00",
+  "hostname": "srv-api-25",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 57.7,
+   "cpu_percent": 35.4,
+   "ram_percent": 64.3,
+   "disk_percent": 70.1,
+   "disk_io_errors": 13,
+   "fan_rpm": 4340.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 150,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0045",
+  "opened_at": "2025-03-04T04:00:00+00:00",
+  "hostname": "srv-database-29",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 93.7,
+   "cpu_percent": 76.7,
+   "ram_percent": 39.7,
+   "disk_percent": 40.4,
+   "fan_rpm": 8120.2,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 56,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0046",
+  "opened_at": "2025-03-05T20:00:00+00:00",
+  "hostname": "srv-database-21",
+  "rack": "rack-b",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 55.7,
+   "cpu_percent": 32.9,
+   "ram_percent": 41.7,
+   "disk_percent": 93.5,
+   "fan_rpm": 4212.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0047",
+  "opened_at": "2025-03-06T21:00:00+00:00",
+  "hostname": "srv-database-19",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 65.1,
+   "cpu_percent": 90.1,
+   "ram_percent": 91.1,
+   "disk_percent": 52.9,
+   "fan_rpm": 5754.8,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0048",
+  "opened_at": "2025-03-08T07:00:00+00:00",
+  "hostname": "srv-worker-07",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 90.8,
+   "cpu_percent": 74.0,
+   "ram_percent": 35.7,
+   "disk_percent": 34.9,
+   "fan_rpm": 370.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 40,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0049",
+  "opened_at": "2025-03-09T17:00:00+00:00",
+  "hostname": "srv-database-05",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 63.9,
+   "cpu_percent": 98.7,
+   "ram_percent": 41.3,
+   "disk_percent": 35.7,
+   "fan_rpm": 5003.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 11,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0050",
+  "opened_at": "2025-03-10T22:00:00+00:00",
+  "hostname": "srv-worker-11",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 51.9,
+   "cpu_percent": 58.4,
+   "ram_percent": 93.1,
+   "disk_percent": 61.7,
+   "fan_rpm": 4238.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0051",
+  "opened_at": "2025-03-12T07:00:00+00:00",
+  "hostname": "srv-frontend-09",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 58.2,
+   "cpu_percent": 96.1,
+   "ram_percent": 77.1,
+   "disk_percent": 41.4,
+   "fan_rpm": 5700.0,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 4
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 64,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0052",
+  "opened_at": "2025-03-13T14:00:00+00:00",
+  "hostname": "srv-database-06",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 60.3,
+   "cpu_percent": 84.1,
+   "ram_percent": 86.2,
+   "disk_percent": 56.9,
+   "fan_rpm": 5408.3,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 56,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0053",
+  "opened_at": "2025-03-14T16:00:00+00:00",
+  "hostname": "srv-frontend-24",
+  "rack": "rack-b",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 54.8,
+   "cpu_percent": 66.4,
+   "ram_percent": 36.6,
+   "disk_percent": 36.7,
+   "fan_rpm": 5092.5,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 23,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0054",
+  "opened_at": "2025-03-16T06:00:00+00:00",
+  "hostname": "srv-cache-16",
+  "rack": "rack-a",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 52.7,
+   "cpu_percent": 61.8,
+   "ram_percent": 90.3,
+   "disk_percent": 62.2,
+   "fan_rpm": 4917.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0055",
+  "opened_at": "2025-03-17T05:00:00+00:00",
+  "hostname": "srv-cache-12",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 55.4,
+   "cpu_percent": 83.8,
+   "ram_percent": 91.0,
+   "disk_percent": 58.8,
+   "fan_rpm": 5078.8,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 49,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0056",
+  "opened_at": "2025-03-18T09:00:00+00:00",
+  "hostname": "srv-frontend-13",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 53.6,
+   "cpu_percent": 87.1,
+   "ram_percent": 42.9,
+   "disk_percent": 47.3,
+   "fan_rpm": 5883.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0057",
+  "opened_at": "2025-03-19T23:00:00+00:00",
+  "hostname": "srv-worker-01",
+  "rack": "rack-d",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 61.0,
+   "cpu_percent": 90.3,
+   "ram_percent": 80.7,
+   "disk_percent": 58.7,
+   "fan_rpm": 5808.0,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": false
+  },
+  "tags": [
+   "cpu_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0058",
+  "opened_at": "2025-03-21T10:00:00+00:00",
+  "hostname": "srv-worker-27",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 50.1,
+   "cpu_percent": 38.8,
+   "ram_percent": 92.0,
+   "disk_percent": 50.2,
+   "fan_rpm": 4517.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 15,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0059",
+  "opened_at": "2025-03-22T06:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 58.4,
+   "cpu_percent": 53.2,
+   "ram_percent": 95.1,
+   "disk_percent": 33.4,
+   "fan_rpm": 4864.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0060",
+  "opened_at": "2025-03-24T00:00:00+00:00",
+  "hostname": "srv-cache-12",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 46.9,
+   "ram_percent": 50.7,
+   "disk_percent": 65.6,
+   "disk_io_errors": 86,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 104,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0061",
+  "opened_at": "2025-03-25T07:00:00+00:00",
+  "hostname": "srv-cache-12",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 59.4,
+   "cpu_percent": 95.4,
+   "ram_percent": 37.7,
+   "disk_percent": 51.8,
+   "fan_rpm": 5528.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0062",
+  "opened_at": "2025-03-26T09:00:00+00:00",
+  "hostname": "srv-worker-18",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 51.3,
+   "cpu_percent": 63.3,
+   "ram_percent": 89.6,
+   "disk_percent": 61.0,
+   "fan_rpm": 5856.8,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": false
+  },
+  "tags": [
+   "ram_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 59,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0063",
+  "opened_at": "2025-03-27T21:00:00+00:00",
+  "hostname": "srv-database-14",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 53.0,
+   "cpu_percent": 93.6,
+   "ram_percent": 62.9,
+   "disk_percent": 56.1,
+   "fan_rpm": 5647.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0064",
+  "opened_at": "2025-03-28T21:00:00+00:00",
+  "hostname": "srv-database-16",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 64.6,
+   "cpu_percent": 90.6,
+   "ram_percent": 89.9,
+   "disk_percent": 48.8,
+   "fan_rpm": 5088.3,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 21,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0065",
+  "opened_at": "2025-03-30T01:00:00+00:00",
+  "hostname": "srv-cache-14",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 53.1,
+   "cpu_percent": 37.7,
+   "ram_percent": 98.0,
+   "disk_percent": 56.0,
+   "fan_rpm": 4386.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 45,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0066",
+  "opened_at": "2025-03-31T11:00:00+00:00",
+  "hostname": "srv-frontend-12",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 60.7,
+   "cpu_percent": 95.6,
+   "ram_percent": 60.4,
+   "disk_percent": 61.6,
+   "fan_rpm": 6189.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 17,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0067",
+  "opened_at": "2025-04-01T20:00:00+00:00",
+  "hostname": "srv-api-17",
+  "rack": "rack-c",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 61.7,
+   "cpu_percent": 67.3,
+   "ram_percent": 58.5,
+   "disk_percent": 37.1,
+   "fan_rpm": 5274.3,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0068",
+  "opened_at": "2025-04-03T06:00:00+00:00",
+  "hostname": "srv-database-23",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 67.1,
+   "cpu_percent": 77.6,
+   "ram_percent": 80.0,
+   "disk_percent": 45.1,
+   "fan_rpm": 4866.8,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 58,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0069",
+  "opened_at": "2025-04-04T14:00:00+00:00",
+  "hostname": "srv-api-13",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 83.5,
+   "cpu_percent": 82.8,
+   "ram_percent": 57.3,
+   "disk_percent": 44.5,
+   "fan_rpm": 7858.9,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 158,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0070",
+  "opened_at": "2025-04-05T14:00:00+00:00",
+  "hostname": "srv-api-04",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 69.6,
+   "cpu_percent": 95.5,
+   "ram_percent": 45.3,
+   "disk_percent": 43.4,
+   "fan_rpm": 5689.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0071",
+  "opened_at": "2025-04-06T18:00:00+00:00",
+  "hostname": "srv-frontend-18",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 81.6,
+   "cpu_percent": 77.3,
+   "ram_percent": 54.5,
+   "disk_percent": 48.5,
+   "fan_rpm": 8334.8,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 105,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0072",
+  "opened_at": "2025-04-08T10:00:00+00:00",
+  "hostname": "srv-api-24",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 86.3,
+   "cpu_percent": 62.9,
+   "ram_percent": 52.0,
+   "disk_percent": 55.9,
+   "fan_rpm": 468.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 63,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0073",
+  "opened_at": "2025-04-09T14:00:00+00:00",
+  "hostname": "srv-cache-02",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 52.7,
+   "cpu_percent": 51.2,
+   "ram_percent": 91.8,
+   "disk_percent": 60.0,
+   "fan_rpm": 4747.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 40,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0074",
+  "opened_at": "2025-04-10T23:00:00+00:00",
+  "hostname": "srv-api-19",
+  "rack": "rack-d",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 61.1,
+   "cpu_percent": 85.5,
+   "ram_percent": 79.2,
+   "disk_percent": 58.6,
+   "fan_rpm": 4881.9,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0075",
+  "opened_at": "2025-04-11T22:00:00+00:00",
+  "hostname": "srv-database-04",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 56.0,
+   "cpu_percent": 88.0,
+   "ram_percent": 60.8,
+   "disk_percent": 50.7,
+   "fan_rpm": 5900.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 33,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0076",
+  "opened_at": "2025-04-13T07:00:00+00:00",
+  "hostname": "srv-database-15",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 86.2,
+   "cpu_percent": 77.7,
+   "ram_percent": 46.0,
+   "disk_percent": 39.2,
+   "fan_rpm": 8546.2,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 128,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0077",
+  "opened_at": "2025-04-14T20:00:00+00:00",
+  "hostname": "srv-api-08",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 64.9,
+   "cpu_percent": 98.5,
+   "ram_percent": 55.7,
+   "disk_percent": 30.6,
+   "fan_rpm": 4843.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0078",
+  "opened_at": "2025-04-15T20:00:00+00:00",
+  "hostname": "srv-cache-27",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 85.5,
+   "cpu_percent": 76.8,
+   "ram_percent": 45.5,
+   "disk_percent": 32.7,
+   "fan_rpm": 8645.2,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 70,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0079",
+  "opened_at": "2025-04-17T12:00:00+00:00",
+  "hostname": "srv-worker-24",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 80.9,
+   "cpu_percent": 94.3,
+   "ram_percent": 53.1,
+   "disk_percent": 45.5,
+   "fan_rpm": 7348.0,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 137,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0080",
+  "opened_at": "2025-04-18T09:00:00+00:00",
+  "hostname": "srv-frontend-08",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 51.0,
+   "cpu_percent": 64.0,
+   "ram_percent": 91.1,
+   "disk_percent": 40.5,
+   "fan_rpm": 4658.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 19,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0081",
+  "opened_at": "2025-04-20T01:00:00+00:00",
+  "hostname": "srv-cache-14",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 96.9,
+   "cpu_percent": 92.9,
+   "ram_percent": 51.0,
+   "disk_percent": 39.1,
+   "fan_rpm": 9033.0,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 61,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0082",
+  "opened_at": "2025-04-21T00:00:00+00:00",
+  "hostname": "srv-worker-20",
+  "rack": "rack-a",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 82.7,
+   "cpu_percent": 62.4,
+   "ram_percent": 55.1,
+   "disk_percent": 32.9,
+   "fan_rpm": 421.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 42,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0083",
+  "opened_at": "2025-04-22T06:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-d",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 48.2,
+   "cpu_percent": 80.1,
+   "ram_percent": 42.6,
+   "disk_percent": 41.4,
+   "fan_rpm": 5455.6,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0084",
+  "opened_at": "2025-04-23T20:00:00+00:00",
+  "hostname": "srv-cache-22",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 93.1,
+   "ram_percent": 42.4,
+   "disk_percent": 37.3,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 16,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0085",
+  "opened_at": "2025-04-25T03:00:00+00:00",
+  "hostname": "srv-frontend-26",
+  "rack": "rack-b",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 57.2,
+   "cpu_percent": 55.9,
+   "ram_percent": 38.9,
+   "disk_percent": 45.9,
+   "disk_io_errors": 42,
+   "fan_rpm": 4085.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 178,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0086",
+  "opened_at": "2025-04-26T08:00:00+00:00",
+  "hostname": "srv-database-20",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 43.2,
+   "cpu_percent": 42.7,
+   "ram_percent": 61.8,
+   "disk_percent": 88.6,
+   "fan_rpm": 4081.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 23,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0087",
+  "opened_at": "2025-04-27T16:00:00+00:00",
+  "hostname": "srv-frontend-04",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 88.0,
+   "cpu_percent": 88.4,
+   "ram_percent": 55.8,
+   "disk_percent": 51.0,
+   "fan_rpm": 8778.5,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 86,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0088",
+  "opened_at": "2025-04-28T17:00:00+00:00",
+  "hostname": "srv-frontend-13",
+  "rack": "rack-d",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 42.2,
+   "cpu_percent": 40.2,
+   "ram_percent": 40.7,
+   "disk_percent": 97.0,
+   "fan_rpm": 4084.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 19,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0089",
+  "opened_at": "2025-04-30T09:00:00+00:00",
+  "hostname": "srv-api-06",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 53.1,
+   "cpu_percent": 86.8,
+   "ram_percent": 53.0,
+   "disk_percent": 41.8,
+   "fan_rpm": 5215.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 19,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0090",
+  "opened_at": "2025-05-01T10:00:00+00:00",
+  "hostname": "srv-worker-28",
+  "rack": "rack-d",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 83.7,
+   "cpu_percent": 81.1,
+   "ram_percent": 37.1,
+   "disk_percent": 54.6,
+   "fan_rpm": 33.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 56,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0091",
+  "opened_at": "2025-05-03T01:00:00+00:00",
+  "hostname": "srv-api-01",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 47.8,
+   "cpu_percent": 19.1,
+   "ram_percent": 52.9,
+   "disk_percent": 90.2,
+   "fan_rpm": 4503.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0092",
+  "opened_at": "2025-05-04T04:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 65.9,
+   "cpu_percent": 94.9,
+   "ram_percent": 36.7,
+   "disk_percent": 62.3,
+   "fan_rpm": 5087.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0093",
+  "opened_at": "2025-05-05T12:00:00+00:00",
+  "hostname": "srv-api-26",
+  "rack": "rack-d",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 60.1,
+   "cpu_percent": 96.1,
+   "ram_percent": 94.6,
+   "disk_percent": 40.7,
+   "fan_rpm": 5502.1,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 3
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 74,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0094",
+  "opened_at": "2025-05-06T20:00:00+00:00",
+  "hostname": "srv-cache-21",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 54.6,
+   "cpu_percent": 44.8,
+   "ram_percent": 46.9,
+   "disk_percent": 53.0,
+   "disk_io_errors": 15,
+   "fan_rpm": 4517.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 213,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0095",
+  "opened_at": "2025-05-08T02:00:00+00:00",
+  "hostname": "srv-worker-29",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 88.6,
+   "cpu_percent": 41.2,
+   "ram_percent": 46.3,
+   "disk_percent": 39.2,
+   "fan_rpm": 107.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 43,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0096",
+  "opened_at": "2025-05-09T02:00:00+00:00",
+  "hostname": "srv-database-28",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 56.5,
+   "cpu_percent": 89.1,
+   "ram_percent": 85.4,
+   "disk_percent": 50.9,
+   "fan_rpm": 5647.5,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 60,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0097",
+  "opened_at": "2025-05-10T18:00:00+00:00",
+  "hostname": "srv-api-11",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 81.0,
+   "cpu_percent": 91.2,
+   "ram_percent": 50.7,
+   "disk_percent": 51.3,
+   "fan_rpm": 5321.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 13,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0098",
+  "opened_at": "2025-05-11T18:00:00+00:00",
+  "hostname": "srv-worker-20",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 34.5,
+   "ram_percent": 58.8,
+   "disk_percent": 55.3,
+   "disk_io_errors": 66,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 211,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0099",
+  "opened_at": "2025-05-13T06:00:00+00:00",
+  "hostname": "srv-api-05",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 42.2,
+   "cpu_percent": 53.8,
+   "ram_percent": 44.4,
+   "disk_percent": 67.2,
+   "disk_io_errors": 23,
+   "fan_rpm": 4755.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 69,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0100",
+  "opened_at": "2025-05-14T09:00:00+00:00",
+  "hostname": "srv-cache-25",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 58.1,
+   "cpu_percent": 90.3,
+   "ram_percent": 59.9,
+   "disk_percent": 56.6,
+   "fan_rpm": 5251.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 13,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0101",
+  "opened_at": "2025-05-15T17:00:00+00:00",
+  "hostname": "srv-cache-05",
+  "rack": "rack-d",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 57.1,
+   "cpu_percent": 20.1,
+   "ram_percent": 58.2,
+   "disk_percent": 92.3,
+   "fan_rpm": 3986.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0102",
+  "opened_at": "2025-05-16T23:00:00+00:00",
+  "hostname": "srv-frontend-08",
+  "rack": "rack-d",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 66.5,
+   "cpu_percent": 94.9,
+   "ram_percent": 82.2,
+   "disk_percent": 42.7,
+   "fan_rpm": 5237.6,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": false
+  },
+  "tags": [
+   "cpu_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 60,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0103",
+  "opened_at": "2025-05-18T13:00:00+00:00",
+  "hostname": "srv-worker-04",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 51.1,
+   "cpu_percent": 48.3,
+   "ram_percent": 93.4,
+   "disk_percent": 64.2,
+   "fan_rpm": 4684.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 28,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0104",
+  "opened_at": "2025-05-19T17:00:00+00:00",
+  "hostname": "srv-frontend-03",
+  "rack": "rack-c",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 53.4,
+   "cpu_percent": 77.4,
+   "ram_percent": 36.8,
+   "disk_percent": 34.0,
+   "fan_rpm": 4890.6,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0105",
+  "opened_at": "2025-05-20T16:00:00+00:00",
+  "hostname": "srv-api-15",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 64.6,
+   "cpu_percent": 91.3,
+   "ram_percent": 83.3,
+   "disk_percent": 54.5,
+   "fan_rpm": 5289.7,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0106",
+  "opened_at": "2025-05-22T10:00:00+00:00",
+  "hostname": "srv-worker-20",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 64.1,
+   "cpu_percent": 94.4,
+   "ram_percent": 41.8,
+   "disk_percent": 57.0,
+   "fan_rpm": 5729.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 33,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0107",
+  "opened_at": "2025-05-23T16:00:00+00:00",
+  "hostname": "srv-worker-13",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 60.3,
+   "cpu_percent": 82.0,
+   "ram_percent": 91.0,
+   "disk_percent": 42.8,
+   "fan_rpm": 5665.5,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 54,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0108",
+  "opened_at": "2025-05-25T00:00:00+00:00",
+  "hostname": "srv-frontend-08",
+  "rack": "rack-a",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 66.6,
+   "cpu_percent": 89.8,
+   "ram_percent": 92.8,
+   "disk_percent": 44.6,
+   "fan_rpm": 5671.4,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 4
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 56,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0109",
+  "opened_at": "2025-05-26T07:00:00+00:00",
+  "hostname": "srv-cache-03",
+  "rack": "rack-b",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 64.0,
+   "cpu_percent": 78.1,
+   "ram_percent": 40.5,
+   "disk_percent": 47.9,
+   "fan_rpm": 5009.7,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0110",
+  "opened_at": "2025-05-27T07:00:00+00:00",
+  "hostname": "srv-frontend-07",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 56.7,
+   "cpu_percent": 48.2,
+   "ram_percent": 92.5,
+   "disk_percent": 35.1,
+   "fan_rpm": 4236.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 30,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0111",
+  "opened_at": "2025-05-28T13:00:00+00:00",
+  "hostname": "srv-frontend-28",
+  "rack": "rack-a",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 54.2,
+   "cpu_percent": 70.7,
+   "ram_percent": 54.6,
+   "disk_percent": 53.0,
+   "fan_rpm": 5259.7,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 46,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0112",
+  "opened_at": "2025-05-29T17:00:00+00:00",
+  "hostname": "srv-cache-16",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 96.2,
+   "cpu_percent": 67.6,
+   "ram_percent": 59.0,
+   "disk_percent": 52.7,
+   "fan_rpm": 7494.9,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 140,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0113",
+  "opened_at": "2025-05-31T01:00:00+00:00",
+  "hostname": "srv-cache-27",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 78.3,
+   "cpu_percent": 95.3,
+   "ram_percent": 62.4,
+   "disk_percent": 40.8,
+   "fan_rpm": 5442.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0114",
+  "opened_at": "2025-06-01T09:00:00+00:00",
+  "hostname": "srv-worker-19",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 42.7,
+   "cpu_percent": 23.5,
+   "ram_percent": 61.5,
+   "disk_percent": 95.9,
+   "fan_rpm": 3972.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0115",
+  "opened_at": "2025-06-02T17:00:00+00:00",
+  "hostname": "srv-database-14",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 88.5,
+   "cpu_percent": 57.4,
+   "ram_percent": 42.1,
+   "disk_percent": 38.4,
+   "fan_rpm": 8030.0,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 51,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0116",
+  "opened_at": "2025-06-04T04:00:00+00:00",
+  "hostname": "srv-frontend-15",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 86.2,
+   "cpu_percent": 57.1,
+   "ram_percent": 56.6,
+   "disk_percent": 31.5,
+   "fan_rpm": 36.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 98,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0117",
+  "opened_at": "2025-06-05T09:00:00+00:00",
+  "hostname": "srv-database-23",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 59.1,
+   "cpu_percent": 57.4,
+   "ram_percent": 61.9,
+   "disk_percent": 41.2,
+   "disk_io_errors": 86,
+   "fan_rpm": 4680.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 78,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0118",
+  "opened_at": "2025-06-06T13:00:00+00:00",
+  "hostname": "srv-cache-06",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 75.4,
+   "cpu_percent": 87.4,
+   "ram_percent": 37.6,
+   "disk_percent": 61.5,
+   "fan_rpm": 5722.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0119",
+  "opened_at": "2025-06-07T22:00:00+00:00",
+  "hostname": "srv-worker-22",
+  "rack": "rack-c",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 49.8,
+   "cpu_percent": 36.2,
+   "ram_percent": 36.7,
+   "disk_percent": 77.0,
+   "disk_io_errors": 50,
+   "fan_rpm": 4637.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 73,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0120",
+  "opened_at": "2025-06-09T05:00:00+00:00",
+  "hostname": "srv-cache-18",
+  "rack": "rack-a",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 49.8,
+   "cpu_percent": 60.7,
+   "ram_percent": 38.1,
+   "disk_percent": 58.3,
+   "fan_rpm": 4729.4,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 24,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0121",
+  "opened_at": "2025-06-10T13:00:00+00:00",
+  "hostname": "srv-api-03",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 67.4,
+   "cpu_percent": 92.3,
+   "ram_percent": 78.9,
+   "disk_percent": 46.3,
+   "fan_rpm": 4803.3,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0122",
+  "opened_at": "2025-06-12T02:00:00+00:00",
+  "hostname": "srv-database-11",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 38.3,
+   "ram_percent": 49.7,
+   "disk_percent": 97.3,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 25,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0123",
+  "opened_at": "2025-06-13T07:00:00+00:00",
+  "hostname": "srv-frontend-02",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 88.6,
+   "cpu_percent": 63.3,
+   "ram_percent": 55.7,
+   "disk_percent": 54.4,
+   "fan_rpm": 39.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 81,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0124",
+  "opened_at": "2025-06-14T05:00:00+00:00",
+  "hostname": "srv-database-02",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 67.9,
+   "cpu_percent": 86.8,
+   "ram_percent": 80.9,
+   "disk_percent": 40.6,
+   "fan_rpm": 5090.4,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 22,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0125",
+  "opened_at": "2025-06-15T23:00:00+00:00",
+  "hostname": "srv-api-01",
+  "rack": "rack-c",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 55.7,
+   "cpu_percent": 51.8,
+   "ram_percent": 44.5,
+   "disk_percent": 66.6,
+   "disk_io_errors": 78,
+   "fan_rpm": 4680.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 176,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0126",
+  "opened_at": "2025-06-16T23:00:00+00:00",
+  "hostname": "srv-worker-26",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 61.9,
+   "cpu_percent": 94.2,
+   "ram_percent": 35.8,
+   "disk_percent": 40.9,
+   "fan_rpm": 5341.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 25,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0127",
+  "opened_at": "2025-06-18T04:00:00+00:00",
+  "hostname": "srv-api-01",
+  "rack": "rack-d",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 82.1,
+   "cpu_percent": 53.6,
+   "ram_percent": 43.5,
+   "disk_percent": 38.4,
+   "fan_rpm": 422.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 45,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0128",
+  "opened_at": "2025-06-19T16:00:00+00:00",
+  "hostname": "srv-database-01",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 81.7,
+   "cpu_percent": 80.4,
+   "ram_percent": 37.1,
+   "disk_percent": 51.1,
+   "fan_rpm": 7393.4,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 126,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0129",
+  "opened_at": "2025-06-21T01:00:00+00:00",
+  "hostname": "srv-worker-26",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 58.7,
+   "cpu_percent": 88.1,
+   "ram_percent": 77.5,
+   "disk_percent": 54.9,
+   "fan_rpm": 4835.8,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "cpu_high",
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 62,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0130",
+  "opened_at": "2025-06-22T02:00:00+00:00",
+  "hostname": "srv-worker-02",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 91.5,
+   "cpu_percent": 68.6,
+   "ram_percent": 42.9,
+   "disk_percent": 54.8,
+   "fan_rpm": 8163.5,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 131,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0131",
+  "opened_at": "2025-06-23T07:00:00+00:00",
+  "hostname": "srv-cache-26",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 44.0,
+   "cpu_percent": 40.1,
+   "ram_percent": 49.1,
+   "disk_percent": 71.3,
+   "disk_io_errors": 19,
+   "fan_rpm": 4007.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 124,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0132",
+  "opened_at": "2025-06-24T19:00:00+00:00",
+  "hostname": "srv-cache-09",
+  "rack": "rack-b",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 59.1,
+   "cpu_percent": 52.4,
+   "ram_percent": 45.9,
+   "disk_percent": 78.7,
+   "disk_io_errors": 9,
+   "fan_rpm": 4602.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 201,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0133",
+  "opened_at": "2025-06-26T01:00:00+00:00",
+  "hostname": "srv-api-09",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 55.9,
+   "cpu_percent": 84.8,
+   "ram_percent": 91.5,
+   "disk_percent": 50.5,
+   "fan_rpm": 4897.7,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0134",
+  "opened_at": "2025-06-27T10:00:00+00:00",
+  "hostname": "srv-cache-14",
+  "rack": "rack-a",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 81.5,
+   "cpu_percent": 55.2,
+   "ram_percent": 54.6,
+   "disk_percent": 45.8,
+   "fan_rpm": 134.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0135",
+  "opened_at": "2025-06-28T11:00:00+00:00",
+  "hostname": "srv-database-06",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 94.0,
+   "cpu_percent": 67.3,
+   "ram_percent": 50.5,
+   "disk_percent": 43.4,
+   "fan_rpm": 9186.6,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 161,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0136",
+  "opened_at": "2025-06-29T19:00:00+00:00",
+  "hostname": "srv-cache-18",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 97.8,
+   "cpu_percent": 66.7,
+   "ram_percent": 41.2,
+   "disk_percent": 46.3,
+   "fan_rpm": 8944.6,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 83,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0137",
+  "opened_at": "2025-07-01T00:00:00+00:00",
+  "hostname": "srv-api-01",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 84.3,
+   "cpu_percent": 61.4,
+   "ram_percent": 35.3,
+   "disk_percent": 48.7,
+   "fan_rpm": 510.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 61,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0138",
+  "opened_at": "2025-07-02T15:00:00+00:00",
+  "hostname": "srv-cache-10",
+  "rack": "rack-a",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 83.5,
+   "cpu_percent": 80.7,
+   "ram_percent": 45.9,
+   "disk_percent": 58.9,
+   "fan_rpm": 163.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 93,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0139",
+  "opened_at": "2025-07-04T00:00:00+00:00",
+  "hostname": "srv-frontend-18",
+  "rack": "rack-c",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 84.0,
+   "cpu_percent": 60.1,
+   "ram_percent": 39.7,
+   "disk_percent": 35.3,
+   "fan_rpm": 445.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 71,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0140",
+  "opened_at": "2025-07-05T01:00:00+00:00",
+  "hostname": "srv-worker-24",
+  "rack": "rack-a",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 85.5,
+   "cpu_percent": 61.8,
+   "ram_percent": 36.1,
+   "disk_percent": 57.2,
+   "fan_rpm": 168.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 75,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0141",
+  "opened_at": "2025-07-06T09:00:00+00:00",
+  "hostname": "srv-cache-15",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 54.1,
+   "cpu_percent": 93.7,
+   "ram_percent": 65.0,
+   "disk_percent": 58.2,
+   "fan_rpm": 5525.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 29,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0142",
+  "opened_at": "2025-07-07T12:00:00+00:00",
+  "hostname": "srv-api-12",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 90.3,
+   "cpu_percent": 75.2,
+   "ram_percent": 36.1,
+   "disk_percent": 41.6,
+   "fan_rpm": 8427.2,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 131,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0143",
+  "opened_at": "2025-07-09T01:00:00+00:00",
+  "hostname": "srv-frontend-20",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 54.5,
+   "cpu_percent": 91.6,
+   "ram_percent": 65.0,
+   "disk_percent": 56.3,
+   "fan_rpm": 5769.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 30,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0144",
+  "opened_at": "2025-07-10T05:00:00+00:00",
+  "hostname": "srv-frontend-19",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 81.6,
+   "cpu_percent": 91.9,
+   "ram_percent": 45.3,
+   "disk_percent": 58.4,
+   "fan_rpm": 8047.1,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 99,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0145",
+  "opened_at": "2025-07-11T11:00:00+00:00",
+  "hostname": "srv-worker-07",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 94.3,
+   "cpu_percent": 82.6,
+   "ram_percent": 38.1,
+   "disk_percent": 40.4,
+   "fan_rpm": 487.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0146",
+  "opened_at": "2025-07-12T15:00:00+00:00",
+  "hostname": "srv-frontend-24",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 81.8,
+   "cpu_percent": 46.8,
+   "ram_percent": 49.3,
+   "disk_percent": 36.0,
+   "fan_rpm": 371.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 48,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0147",
+  "opened_at": "2025-07-14T04:00:00+00:00",
+  "hostname": "srv-api-23",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 48.6,
+   "cpu_percent": 30.3,
+   "ram_percent": 95.9,
+   "disk_percent": 49.6,
+   "fan_rpm": 4726.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0148",
+  "opened_at": "2025-07-15T05:00:00+00:00",
+  "hostname": "srv-api-20",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 66.8,
+   "cpu_percent": 93.5,
+   "ram_percent": 86.3,
+   "disk_percent": 41.3,
+   "fan_rpm": 5645.7,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 68,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0149",
+  "opened_at": "2025-07-16T17:00:00+00:00",
+  "hostname": "srv-worker-03",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 57.4,
+   "cpu_percent": 88.1,
+   "ram_percent": 63.2,
+   "disk_percent": 53.5,
+   "fan_rpm": 6180.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 16,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0150",
+  "opened_at": "2025-07-18T01:00:00+00:00",
+  "hostname": "srv-api-22",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 58.1,
+   "cpu_percent": 91.8,
+   "ram_percent": 45.5,
+   "disk_percent": 30.8,
+   "fan_rpm": 5622.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 10,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0151",
+  "opened_at": "2025-07-19T08:00:00+00:00",
+  "hostname": "srv-cache-02",
+  "rack": "rack-a",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 48.1,
+   "cpu_percent": 34.6,
+   "ram_percent": 92.8,
+   "disk_percent": 46.5,
+   "fan_rpm": 4460.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 27,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0152",
+  "opened_at": "2025-07-20T16:00:00+00:00",
+  "hostname": "srv-worker-19",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 56.4,
+   "cpu_percent": 41.7,
+   "ram_percent": 35.9,
+   "disk_percent": 68.1,
+   "disk_io_errors": 58,
+   "fan_rpm": 4553.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 69,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0153",
+  "opened_at": "2025-07-21T22:00:00+00:00",
+  "hostname": "srv-worker-15",
+  "rack": "rack-a",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 71.4,
+   "ram_percent": 41.5,
+   "disk_percent": 44.6,
+   "fan_rpm": null,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 56,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0154",
+  "opened_at": "2025-07-23T05:00:00+00:00",
+  "hostname": "srv-cache-18",
+  "rack": "rack-b",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 54.2,
+   "ram_percent": 37.7,
+   "disk_percent": 72.0,
+   "disk_io_errors": 36,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 136,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0155",
+  "opened_at": "2025-07-24T08:00:00+00:00",
+  "hostname": "srv-worker-04",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 90.9,
+   "cpu_percent": 66.3,
+   "ram_percent": 38.5,
+   "disk_percent": 50.6,
+   "fan_rpm": 8345.5,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 126,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0156",
+  "opened_at": "2025-07-25T22:00:00+00:00",
+  "hostname": "srv-database-18",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 69.2,
+   "cpu_percent": 88.0,
+   "ram_percent": 49.4,
+   "disk_percent": 56.9,
+   "fan_rpm": 6139.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 13,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0157",
+  "opened_at": "2025-07-27T04:00:00+00:00",
+  "hostname": "srv-api-01",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 61.0,
+   "cpu_percent": 86.9,
+   "ram_percent": 46.5,
+   "disk_percent": 30.1,
+   "fan_rpm": 5803.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 16,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0158",
+  "opened_at": "2025-07-28T06:00:00+00:00",
+  "hostname": "srv-api-10",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 59.3,
+   "cpu_percent": 50.2,
+   "ram_percent": 88.8,
+   "disk_percent": 37.4,
+   "fan_rpm": 4725.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 37,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0159",
+  "opened_at": "2025-07-29T10:00:00+00:00",
+  "hostname": "srv-api-07",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 63.6,
+   "cpu_percent": 90.0,
+   "ram_percent": 48.7,
+   "disk_percent": 41.5,
+   "fan_rpm": 5459.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 14,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0160",
+  "opened_at": "2025-07-31T02:00:00+00:00",
+  "hostname": "srv-database-07",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 55.0,
+   "cpu_percent": 87.8,
+   "ram_percent": 60.3,
+   "disk_percent": 52.9,
+   "fan_rpm": 5004.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 19,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0161",
+  "opened_at": "2025-08-01T10:00:00+00:00",
+  "hostname": "srv-api-02",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 45.7,
+   "cpu_percent": 54.1,
+   "ram_percent": 64.2,
+   "disk_percent": 69.2,
+   "disk_io_errors": 33,
+   "fan_rpm": 3877.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 99,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0162",
+  "opened_at": "2025-08-02T07:00:00+00:00",
+  "hostname": "srv-frontend-21",
+  "rack": "rack-d",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 53.0,
+   "cpu_percent": 31.8,
+   "ram_percent": 38.2,
+   "disk_percent": 95.7,
+   "fan_rpm": 4542.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 35,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0163",
+  "opened_at": "2025-08-03T17:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-a",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 84.9,
+   "cpu_percent": 87.0,
+   "ram_percent": 59.9,
+   "disk_percent": 39.3,
+   "fan_rpm": 563.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0164",
+  "opened_at": "2025-08-05T03:00:00+00:00",
+  "hostname": "srv-frontend-06",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 52.4,
+   "cpu_percent": 40.8,
+   "ram_percent": 95.3,
+   "disk_percent": 52.4,
+   "fan_rpm": 4354.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 53,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0165",
+  "opened_at": "2025-08-06T12:00:00+00:00",
+  "hostname": "srv-database-17",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 68.8,
+   "cpu_percent": 86.4,
+   "ram_percent": 89.0,
+   "disk_percent": 47.1,
+   "fan_rpm": 5619.9,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 35,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0166",
+  "opened_at": "2025-08-07T21:00:00+00:00",
+  "hostname": "srv-worker-04",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 66.2,
+   "cpu_percent": 96.9,
+   "ram_percent": 62.2,
+   "disk_percent": 39.0,
+   "fan_rpm": 5841.2,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 10,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0167",
+  "opened_at": "2025-08-09T04:00:00+00:00",
+  "hostname": "srv-cache-14",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 58.3,
+   "cpu_percent": 93.3,
+   "ram_percent": 58.2,
+   "disk_percent": 36.7,
+   "fan_rpm": 5308.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0168",
+  "opened_at": "2025-08-10T08:00:00+00:00",
+  "hostname": "srv-database-01",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 79.3,
+   "cpu_percent": 92.6,
+   "ram_percent": 55.6,
+   "disk_percent": 49.0,
+   "fan_rpm": 6009.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 27,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0169",
+  "opened_at": "2025-08-11T13:00:00+00:00",
+  "hostname": "srv-cache-15",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 91.5,
+   "cpu_percent": 40.8,
+   "ram_percent": 48.1,
+   "disk_percent": 59.8,
+   "fan_rpm": 432.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 81,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0170",
+  "opened_at": "2025-08-13T01:00:00+00:00",
+  "hostname": "srv-database-17",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 83.5,
+   "ram_percent": 82.8,
+   "disk_percent": 39.4,
+   "fan_rpm": null,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 51,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0171",
+  "opened_at": "2025-08-14T05:00:00+00:00",
+  "hostname": "srv-frontend-17",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 60.9,
+   "cpu_percent": 86.0,
+   "ram_percent": 80.5,
+   "disk_percent": 38.7,
+   "fan_rpm": 4823.2,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 58,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0172",
+  "opened_at": "2025-08-15T15:00:00+00:00",
+  "hostname": "srv-api-23",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 64.1,
+   "cpu_percent": 91.7,
+   "ram_percent": 85.1,
+   "disk_percent": 37.7,
+   "fan_rpm": 5785.0,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0173",
+  "opened_at": "2025-08-16T22:00:00+00:00",
+  "hostname": "srv-cache-24",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 96.0,
+   "cpu_percent": 64.7,
+   "ram_percent": 49.3,
+   "disk_percent": 50.2,
+   "fan_rpm": 7894.9,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 113,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0174",
+  "opened_at": "2025-08-17T20:00:00+00:00",
+  "hostname": "srv-database-01",
+  "rack": "rack-d",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 50.9,
+   "cpu_percent": 74.3,
+   "ram_percent": 78.4,
+   "disk_percent": 65.0,
+   "fan_rpm": 5145.9,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 73,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0175",
+  "opened_at": "2025-08-19T13:00:00+00:00",
+  "hostname": "srv-frontend-19",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 83.1,
+   "cpu_percent": 93.5,
+   "ram_percent": 59.7,
+   "disk_percent": 49.1,
+   "fan_rpm": 7986.2,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 109,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0176",
+  "opened_at": "2025-08-20T19:00:00+00:00",
+  "hostname": "srv-database-11",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 85.8,
+   "cpu_percent": 64.9,
+   "ram_percent": 53.3,
+   "disk_percent": 49.5,
+   "fan_rpm": 8839.9,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 144,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0177",
+  "opened_at": "2025-08-21T16:00:00+00:00",
+  "hostname": "srv-database-10",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 83.8,
+   "cpu_percent": 67.7,
+   "ram_percent": 47.8,
+   "disk_percent": 32.7,
+   "fan_rpm": 9177.5,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 141,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0178",
+  "opened_at": "2025-08-23T01:00:00+00:00",
+  "hostname": "srv-api-10",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 47.3,
+   "cpu_percent": 52.2,
+   "ram_percent": 96.4,
+   "disk_percent": 31.5,
+   "fan_rpm": 4083.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0179",
+  "opened_at": "2025-08-24T15:00:00+00:00",
+  "hostname": "srv-database-01",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 66.8,
+   "cpu_percent": 97.9,
+   "ram_percent": 48.8,
+   "disk_percent": 42.2,
+   "fan_rpm": 5722.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 17,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0180",
+  "opened_at": "2025-08-25T17:00:00+00:00",
+  "hostname": "srv-cache-26",
+  "rack": "rack-d",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 59.3,
+   "cpu_percent": 91.2,
+   "ram_percent": 86.8,
+   "disk_percent": 58.7,
+   "fan_rpm": 5764.6,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 21,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0181",
+  "opened_at": "2025-08-26T23:00:00+00:00",
+  "hostname": "srv-frontend-05",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 61.0,
+   "cpu_percent": 75.8,
+   "ram_percent": 71.7,
+   "disk_percent": 59.9,
+   "fan_rpm": 5293.0,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 70,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0182",
+  "opened_at": "2025-08-28T05:00:00+00:00",
+  "hostname": "srv-api-10",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 82.1,
+   "cpu_percent": 60.0,
+   "ram_percent": 54.7,
+   "disk_percent": 53.5,
+   "fan_rpm": 7982.3,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 152,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0183",
+  "opened_at": "2025-08-29T13:00:00+00:00",
+  "hostname": "srv-frontend-14",
+  "rack": "rack-a",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 57.8,
+   "cpu_percent": 89.6,
+   "ram_percent": 75.8,
+   "disk_percent": 54.5,
+   "fan_rpm": 5080.2,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 2
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 33,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0184",
+  "opened_at": "2025-08-31T04:00:00+00:00",
+  "hostname": "srv-cache-06",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 96.6,
+   "cpu_percent": 92.9,
+   "ram_percent": 59.5,
+   "disk_percent": 40.3,
+   "fan_rpm": 9144.5,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 119,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0185",
+  "opened_at": "2025-09-01T09:00:00+00:00",
+  "hostname": "srv-database-05",
+  "rack": "rack-d",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 47.1,
+   "cpu_percent": 37.2,
+   "ram_percent": 48.6,
+   "disk_percent": 89.4,
+   "fan_rpm": 4136.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 14,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0186",
+  "opened_at": "2025-09-02T14:00:00+00:00",
+  "hostname": "srv-frontend-10",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 57.7,
+   "cpu_percent": 38.3,
+   "ram_percent": 47.4,
+   "disk_percent": 76.0,
+   "disk_io_errors": 12,
+   "fan_rpm": 4139.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 214,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0187",
+  "opened_at": "2025-09-03T22:00:00+00:00",
+  "hostname": "srv-cache-02",
+  "rack": "rack-d",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 85.6,
+   "ram_percent": 91.2,
+   "disk_percent": 57.7,
+   "fan_rpm": null,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 41,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0188",
+  "opened_at": "2025-09-05T00:00:00+00:00",
+  "hostname": "srv-api-22",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 47.1,
+   "cpu_percent": 53.0,
+   "ram_percent": 63.3,
+   "disk_percent": 57.1,
+   "disk_io_errors": 21,
+   "fan_rpm": 4442.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 190,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0189",
+  "opened_at": "2025-09-06T06:00:00+00:00",
+  "hostname": "srv-api-15",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 83.3,
+   "cpu_percent": 91.5,
+   "ram_percent": 49.9,
+   "disk_percent": 58.4,
+   "fan_rpm": 7854.4,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 69,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0190",
+  "opened_at": "2025-09-07T22:00:00+00:00",
+  "hostname": "srv-worker-03",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 51.8,
+   "cpu_percent": 48.1,
+   "ram_percent": 49.6,
+   "disk_percent": 78.0,
+   "disk_io_errors": 61,
+   "fan_rpm": 4300.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 169,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0191",
+  "opened_at": "2025-09-09T02:00:00+00:00",
+  "hostname": "srv-worker-20",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 87.7,
+   "cpu_percent": 77.7,
+   "ram_percent": 37.0,
+   "disk_percent": 58.5,
+   "fan_rpm": 7116.5,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 121,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0192",
+  "opened_at": "2025-09-10T12:00:00+00:00",
+  "hostname": "srv-worker-27",
+  "rack": "rack-b",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 88.6,
+   "ram_percent": 78.2,
+   "disk_percent": 46.8,
+   "fan_rpm": null,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 52,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0193",
+  "opened_at": "2025-09-11T16:00:00+00:00",
+  "hostname": "srv-worker-14",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 42.1,
+   "cpu_percent": 25.7,
+   "ram_percent": 38.3,
+   "disk_percent": 90.8,
+   "fan_rpm": 3819.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 44,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0194",
+  "opened_at": "2025-09-12T22:00:00+00:00",
+  "hostname": "srv-cache-11",
+  "rack": "rack-b",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 57.9,
+   "cpu_percent": 60.5,
+   "ram_percent": 54.1,
+   "disk_percent": 48.4,
+   "fan_rpm": 5519.9,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 20,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0195",
+  "opened_at": "2025-09-14T06:00:00+00:00",
+  "hostname": "srv-worker-22",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 51.4,
+   "cpu_percent": 36.3,
+   "ram_percent": 96.6,
+   "disk_percent": 58.1,
+   "fan_rpm": 4286.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 42,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0196",
+  "opened_at": "2025-09-15T14:00:00+00:00",
+  "hostname": "srv-worker-16",
+  "rack": "rack-b",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 54.6,
+   "cpu_percent": 20.6,
+   "ram_percent": 60.3,
+   "disk_percent": 90.7,
+   "fan_rpm": 4138.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0197",
+  "opened_at": "2025-09-16T17:00:00+00:00",
+  "hostname": "srv-cache-20",
+  "rack": "rack-c",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 44.8,
+   "cpu_percent": 35.5,
+   "ram_percent": 50.5,
+   "disk_percent": 76.0,
+   "disk_io_errors": 44,
+   "fan_rpm": 4357.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 179,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0198",
+  "opened_at": "2025-09-18T01:00:00+00:00",
+  "hostname": "srv-cache-05",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 56.9,
+   "cpu_percent": 90.8,
+   "ram_percent": 88.4,
+   "disk_percent": 53.1,
+   "fan_rpm": 5047.9,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 3
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 46,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0199",
+  "opened_at": "2025-09-19T07:00:00+00:00",
+  "hostname": "srv-api-19",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 43.9,
+   "cpu_percent": 26.7,
+   "ram_percent": 59.2,
+   "disk_percent": 89.5,
+   "fan_rpm": 4360.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 39,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0200",
+  "opened_at": "2025-09-20T10:00:00+00:00",
+  "hostname": "srv-frontend-23",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 90.7,
+   "cpu_percent": 83.7,
+   "ram_percent": 50.9,
+   "disk_percent": 57.7,
+   "fan_rpm": 7849.7,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 129,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0201",
+  "opened_at": "2025-09-21T21:00:00+00:00",
+  "hostname": "srv-api-25",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 65.4,
+   "cpu_percent": 88.2,
+   "ram_percent": 50.7,
+   "disk_percent": 38.3,
+   "fan_rpm": 5873.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0202",
+  "opened_at": "2025-09-22T23:00:00+00:00",
+  "hostname": "srv-worker-08",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 55.6,
+   "cpu_percent": 94.9,
+   "ram_percent": 35.8,
+   "disk_percent": 51.4,
+   "fan_rpm": 5837.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0203",
+  "opened_at": "2025-09-24T13:00:00+00:00",
+  "hostname": "srv-api-04",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 59.4,
+   "cpu_percent": 97.0,
+   "ram_percent": 63.4,
+   "disk_percent": 55.8,
+   "fan_rpm": 5291.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 24,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0204",
+  "opened_at": "2025-09-25T18:00:00+00:00",
+  "hostname": "srv-api-12",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 56.5,
+   "cpu_percent": 87.6,
+   "ram_percent": 37.7,
+   "disk_percent": 30.8,
+   "fan_rpm": 4957.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 35,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0205",
+  "opened_at": "2025-09-27T06:00:00+00:00",
+  "hostname": "srv-cache-12",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 60.9,
+   "cpu_percent": 94.6,
+   "ram_percent": 44.6,
+   "disk_percent": 37.3,
+   "fan_rpm": 5077.1,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 28,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0206",
+  "opened_at": "2025-09-28T04:00:00+00:00",
+  "hostname": "srv-cache-20",
+  "rack": "rack-c",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 43.8,
+   "cpu_percent": 43.3,
+   "ram_percent": 57.8,
+   "disk_percent": 94.3,
+   "fan_rpm": 3888.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0207",
+  "opened_at": "2025-09-29T11:00:00+00:00",
+  "hostname": "srv-frontend-19",
+  "rack": "rack-b",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 79.6,
+   "cpu_percent": 98.8,
+   "ram_percent": 48.1,
+   "disk_percent": 54.8,
+   "fan_rpm": 4924.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 14,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0208",
+  "opened_at": "2025-09-30T22:00:00+00:00",
+  "hostname": "srv-frontend-20",
+  "rack": "rack-b",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 51.8,
+   "cpu_percent": 25.1,
+   "ram_percent": 60.6,
+   "disk_percent": 93.7,
+   "fan_rpm": 4499.6,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 39,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0209",
+  "opened_at": "2025-10-02T05:00:00+00:00",
+  "hostname": "srv-frontend-24",
+  "rack": "rack-a",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 87.2,
+   "cpu_percent": 81.3,
+   "ram_percent": 36.8,
+   "disk_percent": 45.2,
+   "fan_rpm": 8187.8,
+   "rack_peers_hot": 3
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 130,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0210",
+  "opened_at": "2025-10-03T10:00:00+00:00",
+  "hostname": "srv-frontend-05",
+  "rack": "rack-c",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 65.7,
+   "cpu_percent": 88.3,
+   "ram_percent": 88.8,
+   "disk_percent": 41.7,
+   "fan_rpm": 5484.5,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention",
+   "ram_high"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 45,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0211",
+  "opened_at": "2025-10-04T17:00:00+00:00",
+  "hostname": "srv-worker-01",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 60.6,
+   "cpu_percent": 88.0,
+   "ram_percent": 70.2,
+   "disk_percent": 53.6,
+   "fan_rpm": 5097.2,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 2
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 66,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0212",
+  "opened_at": "2025-10-06T03:00:00+00:00",
+  "hostname": "srv-frontend-03",
+  "rack": "rack-c",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 49.8,
+   "cpu_percent": 39.6,
+   "ram_percent": 39.7,
+   "disk_percent": 78.2,
+   "disk_io_errors": 52,
+   "fan_rpm": 4207.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 189,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0213",
+  "opened_at": "2025-10-07T15:00:00+00:00",
+  "hostname": "srv-database-27",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 59.5,
+   "cpu_percent": 66.1,
+   "ram_percent": 75.7,
+   "disk_percent": 49.7,
+   "fan_rpm": 5619.4,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 47,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0214",
+  "opened_at": "2025-10-08T17:00:00+00:00",
+  "hostname": "srv-cache-05",
+  "rack": "rack-b",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 50.2,
+   "cpu_percent": 36.0,
+   "ram_percent": 97.6,
+   "disk_percent": 31.7,
+   "fan_rpm": 4050.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0215",
+  "opened_at": "2025-10-09T22:00:00+00:00",
+  "hostname": "srv-database-29",
+  "rack": "rack-d",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 87.7,
+   "cpu_percent": 72.8,
+   "ram_percent": 47.7,
+   "disk_percent": 38.9,
+   "fan_rpm": 7906.6,
+   "rack_peers_hot": 2
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 120,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0216",
+  "opened_at": "2025-10-11T06:00:00+00:00",
+  "hostname": "srv-frontend-01",
+  "rack": "rack-a",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 49.7,
+   "cpu_percent": 44.0,
+   "ram_percent": 97.0,
+   "disk_percent": 37.0,
+   "fan_rpm": 4465.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0217",
+  "opened_at": "2025-10-12T14:00:00+00:00",
+  "hostname": "srv-database-14",
+  "rack": "rack-c",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 78.3,
+   "cpu_percent": 92.3,
+   "ram_percent": 56.6,
+   "disk_percent": 51.0,
+   "fan_rpm": 5141.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 26,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0218",
+  "opened_at": "2025-10-14T01:00:00+00:00",
+  "hostname": "srv-api-22",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 61.5,
+   "cpu_percent": 88.9,
+   "ram_percent": 78.3,
+   "disk_percent": 43.0,
+   "fan_rpm": 5534.4,
+   "rack_peers_hot": 0,
+   "downstream_alerting": 3
+  },
+  "tags": [
+   "cpu_high",
+   "downstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 42,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0219",
+  "opened_at": "2025-10-15T08:00:00+00:00",
+  "hostname": "srv-frontend-23",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 32.1,
+   "ram_percent": 44.6,
+   "disk_percent": 98.5,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 18,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0220",
+  "opened_at": "2025-10-16T15:00:00+00:00",
+  "hostname": "srv-cache-27",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 63.6,
+   "cpu_percent": 98.7,
+   "ram_percent": 89.7,
+   "disk_percent": 55.9,
+   "fan_rpm": 5142.5,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "cpu_high",
+   "net_spike",
+   "ram_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 66,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0221",
+  "opened_at": "2025-10-17T15:00:00+00:00",
+  "hostname": "srv-database-28",
+  "rack": "rack-a",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 49.8,
+   "cpu_percent": 17.1,
+   "ram_percent": 64.6,
+   "disk_percent": 90.1,
+   "fan_rpm": 3835.3,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 39,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0222",
+  "opened_at": "2025-10-19T02:00:00+00:00",
+  "hostname": "srv-frontend-22",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 48.1,
+   "cpu_percent": 42.1,
+   "ram_percent": 97.6,
+   "disk_percent": 37.9,
+   "fan_rpm": 4812.5,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 15,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0223",
+  "opened_at": "2025-10-20T12:00:00+00:00",
+  "hostname": "srv-frontend-11",
+  "rack": "rack-d",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 59.3,
+   "cpu_percent": 32.2,
+   "ram_percent": 92.6,
+   "disk_percent": 57.6,
+   "fan_rpm": 4644.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 21,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0224",
+  "opened_at": "2025-10-21T15:00:00+00:00",
+  "hostname": "srv-worker-11",
+  "rack": "rack-c",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 95.2,
+   "cpu_percent": 60.5,
+   "ram_percent": 39.2,
+   "disk_percent": 32.8,
+   "fan_rpm": 7718.2,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "fan_max",
+   "rack_peers_hot",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 119,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0225",
+  "opened_at": "2025-10-22T21:00:00+00:00",
+  "hostname": "srv-database-11",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 90.6,
+   "cpu_percent": 66.4,
+   "ram_percent": 50.7,
+   "disk_percent": 30.9,
+   "fan_rpm": 524.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0226",
+  "opened_at": "2025-10-24T02:00:00+00:00",
+  "hostname": "srv-cache-02",
+  "rack": "rack-d",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 91.8,
+   "ram_percent": 61.0,
+   "disk_percent": 59.3,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 16,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0227",
+  "opened_at": "2025-10-25T09:00:00+00:00",
+  "hostname": "srv-api-02",
+  "rack": "rack-c",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": 61.3,
+   "cpu_percent": 64.5,
+   "ram_percent": 88.8,
+   "disk_percent": 51.9,
+   "fan_rpm": 4399.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 32,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0228",
+  "opened_at": "2025-10-27T00:00:00+00:00",
+  "hostname": "srv-frontend-13",
+  "rack": "rack-a",
+  "category": "host_vm_contention",
+  "root_cause": "Host/VM resource contention",
+  "symptoms": {
+   "temperature_c": 64.6,
+   "cpu_percent": 93.3,
+   "ram_percent": 82.6,
+   "disk_percent": 43.7,
+   "fan_rpm": 5766.3,
+   "host_contention": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "host_contention"
+  ],
+  "actions_taken": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0229",
+  "opened_at": "2025-10-28T01:00:00+00:00",
+  "hostname": "srv-frontend-19",
+  "rack": "rack-a",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 42.8,
+   "cpu_percent": 40.5,
+   "ram_percent": 59.2,
+   "disk_percent": 73.3,
+   "disk_io_errors": 68,
+   "fan_rpm": 4126.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 143,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0230",
+  "opened_at": "2025-10-29T09:00:00+00:00",
+  "hostname": "srv-api-10",
+  "rack": "rack-b",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 88.4,
+   "cpu_percent": 78.9,
+   "ram_percent": 57.8,
+   "disk_percent": 56.7,
+   "fan_rpm": 28.0,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "fan_stopped",
+   "temp_critical",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "recurred",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0231",
+  "opened_at": "2025-10-30T15:00:00+00:00",
+  "hostname": "srv-api-07",
+  "rack": "rack-b",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 55.3,
+   "cpu_percent": 81.0,
+   "ram_percent": 93.6,
+   "disk_percent": 47.0,
+   "fan_rpm": 5792.8,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": false
+  },
+  "tags": [
+   "cpu_high",
+   "ram_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 63,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0232",
+  "opened_at": "2025-11-01T04:00:00+00:00",
+  "hostname": "srv-worker-06",
+  "rack": "rack-d",
+  "category": "fan_failure",
+  "root_cause": "Server fan failure",
+  "symptoms": {
+   "temperature_c": 83.7,
+   "cpu_percent": 89.6,
+   "ram_percent": 49.9,
+   "disk_percent": 48.8,
+   "fan_rpm": 195.7,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "fan_stopped",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 59,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0233",
+  "opened_at": "2025-11-02T00:00:00+00:00",
+  "hostname": "srv-api-07",
+  "rack": "rack-a",
+  "category": "cpu_saturation",
+  "root_cause": "Runaway CPU-bound workload",
+  "symptoms": {
+   "temperature_c": 58.2,
+   "cpu_percent": 95.1,
+   "ram_percent": 43.8,
+   "disk_percent": 59.5,
+   "fan_rpm": 6124.9,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high"
+  ],
+  "actions_taken": [
+   "throttle_batch_job"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 17,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0234",
+  "opened_at": "2025-11-03T14:00:00+00:00",
+  "hostname": "srv-worker-07",
+  "rack": "rack-b",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 47.2,
+   "cpu_percent": 20.0,
+   "ram_percent": 63.2,
+   "disk_percent": 88.3,
+   "fan_rpm": 4598.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 36,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0235",
+  "opened_at": "2025-11-04T18:00:00+00:00",
+  "hostname": "srv-database-29",
+  "rack": "rack-d",
+  "category": "disk_failing",
+  "root_cause": "Failing disk with I/O errors",
+  "symptoms": {
+   "temperature_c": 42.4,
+   "cpu_percent": 30.8,
+   "ram_percent": 45.1,
+   "disk_percent": 55.4,
+   "disk_io_errors": 5,
+   "fan_rpm": 4219.8,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "io_errors"
+  ],
+  "actions_taken": [
+   "migrate_workload",
+   "open_hardware_ticket"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 111,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0236",
+  "opened_at": "2025-11-06T06:00:00+00:00",
+  "hostname": "srv-api-21",
+  "rack": "rack-b",
+  "category": "cooling_failure",
+  "root_cause": "Rack cooling (CRAC/airflow) failure",
+  "symptoms": {
+   "temperature_c": 83.4,
+   "cpu_percent": 84.0,
+   "ram_percent": 39.2,
+   "disk_percent": 47.7,
+   "fan_rpm": 8492.2,
+   "rack_peers_hot": 1
+  },
+  "tags": [
+   "cpu_high",
+   "fan_max",
+   "rack_peers_hot",
+   "temp_high"
+  ],
+  "actions_taken": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 156,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0237",
+  "opened_at": "2025-11-07T04:00:00+00:00",
+  "hostname": "srv-worker-25",
+  "rack": "rack-a",
+  "category": "memory_leak",
+  "root_cause": "Memory leak in a long-running service",
+  "symptoms": {
+   "temperature_c": null,
+   "cpu_percent": 60.6,
+   "ram_percent": 97.9,
+   "disk_percent": 46.6,
+   "fan_rpm": null,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "ram_high"
+  ],
+  "actions_taken": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 31,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0238",
+  "opened_at": "2025-11-08T18:00:00+00:00",
+  "hostname": "srv-cache-29",
+  "rack": "rack-a",
+  "category": "network_congestion",
+  "root_cause": "Traffic spike / network congestion",
+  "symptoms": {
+   "temperature_c": 49.1,
+   "cpu_percent": 83.5,
+   "ram_percent": 37.3,
+   "disk_percent": 30.3,
+   "fan_rpm": 4512.5,
+   "net_spike": true,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "cpu_high",
+   "net_spike"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 51,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0239",
+  "opened_at": "2025-11-09T20:00:00+00:00",
+  "hostname": "srv-frontend-01",
+  "rack": "rack-d",
+  "category": "disk_pressure",
+  "root_cause": "Disk filled by logs/cache",
+  "symptoms": {
+   "temperature_c": 49.5,
+   "cpu_percent": 41.5,
+   "ram_percent": 61.2,
+   "disk_percent": 92.7,
+   "fan_rpm": 4243.4,
+   "rack_peers_hot": 0
+  },
+  "tags": [
+   "disk_high"
+  ],
+  "actions_taken": [
+   "rotate_logs"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 34,
+  "data_source": "SIMULATED"
+ },
+ {
+  "incident_id": "hist-0240",
+  "opened_at": "2025-11-11T05:00:00+00:00",
+  "hostname": "srv-api-13",
+  "rack": "rack-c",
+  "category": "cascading_db_slowdown",
+  "root_cause": "Upstream database saturation cascading to dependents",
+  "symptoms": {
+   "temperature_c": 55.7,
+   "cpu_percent": 68.3,
+   "ram_percent": 89.7,
+   "disk_percent": 44.9,
+   "fan_rpm": 5824.9,
+   "rack_peers_hot": 0,
+   "upstream_alerting": true,
+   "net_spike": true
+  },
+  "tags": [
+   "net_spike",
+   "ram_high",
+   "upstream_alerting"
+  ],
+  "actions_taken": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "outcome": "resolved",
+  "resolution_minutes": 43,
+  "data_source": "SIMULATED"
+ }
+]

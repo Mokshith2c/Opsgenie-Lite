@@ -1,0 +1,134 @@
+{
+ "cooling_failure": {
+  "title": "Rack cooling / airflow failure",
+  "summary": "Several servers in one rack run hot with fans pinned high: the cooling domain, not a single host, is failing.",
+  "checks": [
+   "Compare inlet/exhaust temperature across all servers in the rack",
+   "Check CRAC/CRAH unit status and chilled-water supply",
+   "Look for blocked airflow (blanking panels, cabling, doors)"
+  ],
+  "actions": [
+   "inspect_rack_cooling",
+   "migrate_workload",
+   "raise_alert",
+   "open_hardware_ticket"
+  ],
+  "escalation": "Page facilities on-call immediately; thermal shutdown risk above 90C.",
+  "expected_resolution_minutes": 90
+ },
+ "fan_failure": {
+  "title": "Single-node fan failure",
+  "summary": "One server overheats while rack peers are normal and its fan speed is near zero.",
+  "checks": [
+   "Read fan RPM sensors (BMC/IPMI)",
+   "Confirm rack peers are within normal temperature"
+  ],
+  "actions": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "escalation": "Hardware ticket; drain the node before it thermally throttles or shuts down.",
+  "expected_resolution_minutes": 60
+ },
+ "cpu_saturation": {
+  "title": "Runaway / CPU-bound workload",
+  "summary": "High CPU from one process or batch job. Temperature may rise with load but rack peers stay normal.",
+  "checks": [
+   "Identify top CPU process",
+   "Check for recent deploy or batch schedule"
+  ],
+  "actions": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "escalation": "Escalate to service owner if saturation persists after throttling.",
+  "expected_resolution_minutes": 20
+ },
+ "memory_leak": {
+  "title": "Memory leak / pressure",
+  "summary": "RAM climbs steadily toward capacity, often with one growing process.",
+  "checks": [
+   "Identify top memory process and growth rate",
+   "Check recent releases"
+  ],
+  "actions": [
+   "restart_noncritical_service",
+   "clear_temp_cache"
+  ],
+  "escalation": "Open a defect for the owning team if the leak recurs.",
+  "expected_resolution_minutes": 30
+ },
+ "disk_pressure": {
+  "title": "Disk space exhaustion",
+  "summary": "Disk usage high from log or cache growth.",
+  "checks": [
+   "Find the largest directories",
+   "Check log rotation"
+  ],
+  "actions": [
+   "rotate_logs",
+   "clear_temp_cache"
+  ],
+  "escalation": "Expand the volume if usage returns within a day.",
+  "expected_resolution_minutes": 25
+ },
+ "disk_failing": {
+  "title": "Failing disk (I/O errors)",
+  "summary": "Rising disk I/O errors with I/O wait and degraded performance indicate failing hardware.",
+  "checks": [
+   "Read SMART data / kernel I/O error log",
+   "Check RAID/array health"
+  ],
+  "actions": [
+   "migrate_workload",
+   "open_hardware_ticket",
+   "raise_alert"
+  ],
+  "escalation": "Replace the disk; verify backups before touching the array.",
+  "expected_resolution_minutes": 120
+ },
+ "network_congestion": {
+  "title": "Network congestion / traffic spike",
+  "summary": "Traffic far above baseline with elevated CPU on ingress nodes.",
+  "checks": [
+   "Identify top talkers",
+   "Check for DDoS / retry storms"
+  ],
+  "actions": [
+   "throttle_batch_job",
+   "scale_worker_pool"
+  ],
+  "escalation": "Engage network on-call if upstream links are saturated.",
+  "expected_resolution_minutes": 35
+ },
+ "cascading_db_slowdown": {
+  "title": "Cascading slowdown from a shared dependency",
+  "summary": "A saturated upstream service (database) degrades its dependents; fix the upstream, not the victims.",
+  "checks": [
+   "Trace dependency graph to the earliest alerting node",
+   "Check slow queries and connection pool saturation"
+  ],
+  "actions": [
+   "throttle_batch_job",
+   "scale_worker_pool",
+   "restart_noncritical_service"
+  ],
+  "escalation": "Page database owner; shed non-critical load.",
+  "expected_resolution_minutes": 45
+ },
+ "host_vm_contention": {
+  "title": "Host / VM resource contention",
+  "summary": "Guest and host share physical hardware and compete for CPU/RAM.",
+  "checks": [
+   "Compare host and guest utilisation",
+   "Check noisy neighbour VMs"
+  ],
+  "actions": [
+   "quarantine_noisy_pod",
+   "throttle_batch_job"
+  ],
+  "escalation": "Rebalance VM placement.",
+  "expected_resolution_minutes": 40
+ }
+}

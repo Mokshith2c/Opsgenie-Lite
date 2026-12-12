@@ -1,0 +1,156 @@
+{
+  "data_source": "SIMULATED",
+  "evaluation_protocol": "Chronological train/test split (first 30 clean samples fit baseline+IsolationForest; remaining samples scored strictly out-of-sample)",
+  "seed": 42,
+  "total_evaluated_samples": 450,
+  "anomaly_detection": {
+    "precision": 0.8462,
+    "recall": 1.0,
+    "f1": 0.9167,
+    "accuracy": 0.9289,
+    "false_positive_rate": 0.1168,
+    "roc_auc": 0.9667,
+    "confusion_matrix": {
+      "tp": 176,
+      "fp": 32,
+      "tn": 242,
+      "fn": 0
+    },
+    "mean_detection_lead_steps": 11.75
+  },
+  "alerting_with_confirmation": {
+    "rule": "alert only after 2 consecutive anomalous samples",
+    "precision": 0.8866,
+    "recall": 0.9773,
+    "f1": 0.9297,
+    "false_positive_rate": 0.0803,
+    "confusion_matrix": {
+      "tp": 172,
+      "fp": 22,
+      "tn": 252,
+      "fn": 4
+    }
+  },
+  "forecasting": {
+    "cpu_mae": 6.388,
+    "cpu_rmse": 13.923,
+    "ram_mae": 2.4,
+    "ram_rmse": 6.245
+  },
+  "per_scenario": [
+    {
+      "episode_id": "ep_normal_diurnal",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 50,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "episode_id": "ep_memory_leak",
+      "evaluated_samples": 50,
+      "positives": 31,
+      "tp": 31,
+      "fp": 11,
+      "tn": 8,
+      "fn": 0,
+      "precision": 0.738,
+      "recall": 1.0,
+      "fpr": 0.579
+    },
+    {
+      "episode_id": "ep_cpu_spike_storm",
+      "evaluated_samples": 50,
+      "positives": 25,
+      "tp": 25,
+      "fp": 0,
+      "tn": 25,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "episode_id": "ep_disk_fill",
+      "evaluated_samples": 50,
+      "positives": 31,
+      "tp": 31,
+      "fp": 10,
+      "tn": 9,
+      "fn": 0,
+      "precision": 0.756,
+      "recall": 1.0,
+      "fpr": 0.526
+    },
+    {
+      "episode_id": "ep_noisy_harmless",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 7,
+      "tn": 43,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 1.0,
+      "fpr": 0.14
+    },
+    {
+      "episode_id": "ep_host_vm_contention",
+      "evaluated_samples": 50,
+      "positives": 21,
+      "tp": 21,
+      "fp": 0,
+      "tn": 29,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "episode_id": "ep_cooling_failure",
+      "evaluated_samples": 50,
+      "positives": 33,
+      "tp": 33,
+      "fp": 4,
+      "tn": 13,
+      "fn": 0,
+      "precision": 0.892,
+      "recall": 1.0,
+      "fpr": 0.235
+    },
+    {
+      "episode_id": "ep_disk_failing",
+      "evaluated_samples": 50,
+      "positives": 35,
+      "tp": 35,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    },
+    {
+      "episode_id": "ep_thermal_noise_harmless",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 50,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0
+    }
+  ],
+  "limitations": [
+    "Metrics are measured on labelled synthetic episodes (data_source=SIMULATED), not unlabelled production workloads.",
+    "Real-world workloads can exhibit concept drift and seasonal shifts that require baseline recalibration (see Phase 6 drift detector).",
+    "Episodes 1-6 carry no temperature sensor (VM-like); episodes 7-9 add temperature, fan and disk-error telemetry.",
+    "Labels mark the point where a fault is clearly established; the detector often fires earlier, which the per-sample metrics count as false positives even though it is early warning."
+  ]
+}

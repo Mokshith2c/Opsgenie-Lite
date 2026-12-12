@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Execution tasks for the OpenAIDataCenter incident-triage operator workflow refresh.",
+  "tasks": [
+    {
+      "type": "transform",
+      "id": "001-backend-triage-safety",
+      "description": "Improve evidence-led incident investigation and safe simulated remediation",
+      "reason": "Operators need a reliable, explainable investigation flow that uses genuine LLM-selected tools when available and cannot execute real machine actions.",
+      "requirements": "Preserve and improve the simulator, alerting, correlation, and synthetic historical incidents. Consolidate investigation behind one LLM agent that selects allow-listed investigation tools through actual function/tool calling when the LLM is available. Use deterministic fallback only when the LLM is unavailable or its tool-call request cannot complete, and label fallback output truthfully; do not invoke fallback merely because a successful LLM response selected no tools. Ground possible root causes in collected evidence, state uncertainty, and avoid presenting unverified causes as facts. Keep recommendations advisory. Require an explicit operator approval decision before applying any simulated remediation, record the incident and approval/action outcome, and ensure the application cannot perform real machine control or execute shell/OS commands. Add focused regression tests for tool selection, unavailable-LLM behavior and labels, evidence/uncertainty, alert/correlation behavior, incident records, approval outcomes, and the prohibition on real actions. Preserve existing behavior outside this scope.",
+      "dependencies": [],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "002-operator-incident-workflow",
+      "description": "Center the interface on a clear, functional incident investigation workflow",
+      "reason": "Operators need one familiar path from monitoring signals through investigation and approved simulated outcomes.",
+      "requirements": "Organize primary navigation around Dashboard, Monitoring/Simulator, Alerts, Incidents, and AI Investigation. Make the simulated data source visible wherever simulated readings or actions are shown. Present an incident timeline in familiar language covering the incident, related alerts, tools and evidence gathered, possible causes with uncertainty, similar historical incidents, recommendations, and the operator's approval/outcome. Ensure relevant controls and buttons perform their advertised actions, including simulator/alert/incident navigation and approval/decline of simulated recommendations. Consume the backend behavior from task 001 and add focused tests for key navigation, controls, source labeling, and timeline content. Do not add production authentication or unrelated screens.",
+      "dependencies": [
+        "001-backend-triage-safety"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "transform",
+      "id": "003-simplify-and-document",
+      "description": "Retire only obsolete advanced surfaces and document the focused operator workflow",
+      "reason": "The requested product is incident triage, not a forecasting/research suite or a multi-agent showcase.",
+      "requirements": "Simplify or remove custom ML training, advanced forecasting/research UI and modules, unnecessary multiple-agent orchestration, and redundant charts/configuration only after checking code references, runtime use, and tests. If removal is not safe, disable or de-emphasize the obsolete surface instead of deleting it. Keep useful simulator, alerting/correlation, and synthetic historical incident capabilities. Update relevant README and documentation to explain the five primary areas, explicit simulated data source, single tool-selecting investigator, honest unavailable-LLM fallback, evidence and uncertainty, approval-gated simulated remediation, and safety boundary. Include the existing synthetic evaluation in validation: do not worsen the supplied aggregate false-positive baseline and improve the harmless-noisy scenario without losing alert/correlation coverage. Run the existing backend tests and end-to-end demo and confirm the frontend builds; do not make unrelated dependency/version upgrades.",
+      "dependencies": [
+        "002-operator-incident-workflow"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "generateNewUnitTests": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "planName": "incident-triage-refresh",
+    "projectName": "OpenAIDataCenter",
+    "language": "python",
+    "createdAt": "2026-12-10T13:17:36+05:30",
+    "version": "1.0"
+  }
+}

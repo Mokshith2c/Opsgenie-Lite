@@ -1,0 +1,1831 @@
+{
+  "data_source": "SIMULATED",
+  "live_detector": "thresholds+rolling_baseline",
+  "evaluation_protocol": "Chronological train/test split (first 30 clean samples fit baseline/IsolationForest; remaining 50 samples per episode scored strictly out-of-sample across all 3 detectors)",
+  "seed": 42,
+  "provenance": {
+    "generated_at": "2026-12-10T18:26:42.482226+00:00",
+    "git_commit": null,
+    "seed": 42,
+    "dataset_hashes": {
+      "synthetic_benchmark_py": "8616ac0b0f25a0fd7dce0f3b146ba5c6f061747cc1931de3c4127d57d5c28a32",
+      "windows_stress_fixture": "13037401425d855c63f155f064dfe5aee9cfe47f1bc9f091ab2cf94a3956c99e"
+    }
+  },
+  "total_evaluated_samples": 450,
+  "anomaly_detection": {
+    "detector": "thresholds_and_rolling_baseline",
+    "is_live_detector": true,
+    "precision": 0.8367,
+    "recall": 0.6989,
+    "f1": 0.7616,
+    "accuracy": 0.8289,
+    "false_positive_rate": 0.0876,
+    "roc_auc": 0.826,
+    "confusion_matrix": {
+      "tp": 123,
+      "fp": 24,
+      "tn": 250,
+      "fn": 53
+    },
+    "inference_latency_ms": {
+      "mean_ms": 0.4107,
+      "p95_ms": 0.711,
+      "total_ms": 184.813
+    },
+    "mean_detection_delay_steps": 8.67,
+    "mean_detection_lead_steps": 2.5
+  },
+  "alerting_with_confirmation": {
+    "rule": "alert only after 2 consecutive anomalous samples",
+    "precision": 0.8712,
+    "recall": 0.6534,
+    "f1": 0.7468,
+    "false_positive_rate": 0.062,
+    "confusion_matrix": {
+      "tp": 115,
+      "fp": 17,
+      "tn": 257,
+      "fn": 61
+    }
+  },
+  "detector_comparison": {
+    "static_thresholds": {
+      "detector": "static_thresholds",
+      "is_live_detector": false,
+      "total_evaluated_samples": 450,
+      "applicable": true,
+      "precision": 1.0,
+      "recall": 0.6932,
+      "f1": 0.8188,
+      "accuracy": 0.88,
+      "false_positive_rate": 0.0,
+      "roc_auc": 0.9994,
+      "confusion_matrix": {
+        "tp": 122,
+        "fp": 0,
+        "tn": 274,
+        "fn": 54
+      },
+      "inference_latency_ms": {
+        "mean_ms": 0.0172,
+        "p95_ms": 0.0233,
+        "total_ms": 7.758
+      },
+      "mean_detection_delay_steps": 8.67,
+      "mean_detection_lead_steps": 2.5,
+      "fault_episodes_detected": 6,
+      "fault_episodes_total": 6,
+      "with_2_sample_confirmation": {
+        "rule": "alert only after 2 consecutive anomalous samples",
+        "precision": 1.0,
+        "recall": 0.6477,
+        "f1": 0.7862,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 114,
+          "fp": 0,
+          "tn": 274,
+          "fn": 62
+        }
+      },
+      "per_episode": [
+        {
+          "episode_id": "ep_normal_diurnal",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 50,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0124
+        },
+        {
+          "episode_id": "ep_memory_leak",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 12,
+          "fp": 0,
+          "tn": 19,
+          "fn": 19,
+          "precision": 1.0,
+          "recall": 0.387,
+          "f1": 0.558,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0126
+        },
+        {
+          "episode_id": "ep_cpu_spike_storm",
+          "evaluated_samples": 50,
+          "positives": 25,
+          "tp": 25,
+          "fp": 0,
+          "tn": 25,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0152
+        },
+        {
+          "episode_id": "ep_disk_fill",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 13,
+          "fp": 0,
+          "tn": 19,
+          "fn": 18,
+          "precision": 1.0,
+          "recall": 0.419,
+          "f1": 0.591,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0167
+        },
+        {
+          "episode_id": "ep_noisy_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 50,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0242
+        },
+        {
+          "episode_id": "ep_host_vm_contention",
+          "evaluated_samples": 50,
+          "positives": 21,
+          "tp": 19,
+          "fp": 0,
+          "tn": 29,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.905,
+          "f1": 0.95,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0163
+        },
+        {
+          "episode_id": "ep_cooling_failure",
+          "evaluated_samples": 50,
+          "positives": 33,
+          "tp": 18,
+          "fp": 0,
+          "tn": 17,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.545,
+          "f1": 0.706,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0189
+        },
+        {
+          "episode_id": "ep_disk_failing",
+          "evaluated_samples": 50,
+          "positives": 35,
+          "tp": 35,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.0198
+        },
+        {
+          "episode_id": "ep_thermal_noise_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 50,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.019
+        }
+      ]
+    },
+    "thresholds_and_rolling_baseline": {
+      "detector": "thresholds_and_rolling_baseline",
+      "is_live_detector": true,
+      "total_evaluated_samples": 450,
+      "applicable": true,
+      "precision": 0.8367,
+      "recall": 0.6989,
+      "f1": 0.7616,
+      "accuracy": 0.8289,
+      "false_positive_rate": 0.0876,
+      "roc_auc": 0.826,
+      "confusion_matrix": {
+        "tp": 123,
+        "fp": 24,
+        "tn": 250,
+        "fn": 53
+      },
+      "inference_latency_ms": {
+        "mean_ms": 0.4107,
+        "p95_ms": 0.711,
+        "total_ms": 184.813
+      },
+      "mean_detection_delay_steps": 8.67,
+      "mean_detection_lead_steps": 2.5,
+      "fault_episodes_detected": 6,
+      "fault_episodes_total": 6,
+      "with_2_sample_confirmation": {
+        "rule": "alert only after 2 consecutive anomalous samples",
+        "precision": 0.8712,
+        "recall": 0.6534,
+        "f1": 0.7468,
+        "false_positive_rate": 0.062,
+        "confusion_matrix": {
+          "tp": 115,
+          "fp": 17,
+          "tn": 257,
+          "fn": 61
+        }
+      },
+      "per_episode": [
+        {
+          "episode_id": "ep_normal_diurnal",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 50,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.521
+        },
+        {
+          "episode_id": "ep_memory_leak",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 12,
+          "fp": 7,
+          "tn": 12,
+          "fn": 19,
+          "precision": 0.632,
+          "recall": 0.387,
+          "f1": 0.48,
+          "fpr": 0.368,
+          "mean_latency_ms": 0.5509
+        },
+        {
+          "episode_id": "ep_cpu_spike_storm",
+          "evaluated_samples": 50,
+          "positives": 25,
+          "tp": 25,
+          "fp": 0,
+          "tn": 25,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.431
+        },
+        {
+          "episode_id": "ep_disk_fill",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 13,
+          "fp": 6,
+          "tn": 13,
+          "fn": 18,
+          "precision": 0.684,
+          "recall": 0.419,
+          "f1": 0.52,
+          "fpr": 0.316,
+          "mean_latency_ms": 0.2371
+        },
+        {
+          "episode_id": "ep_noisy_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 2,
+          "tn": 48,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "fpr": 0.04,
+          "mean_latency_ms": 0.2559
+        },
+        {
+          "episode_id": "ep_host_vm_contention",
+          "evaluated_samples": 50,
+          "positives": 21,
+          "tp": 20,
+          "fp": 0,
+          "tn": 29,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.952,
+          "f1": 0.976,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.2785
+        },
+        {
+          "episode_id": "ep_cooling_failure",
+          "evaluated_samples": 50,
+          "positives": 33,
+          "tp": 18,
+          "fp": 8,
+          "tn": 9,
+          "fn": 15,
+          "precision": 0.692,
+          "recall": 0.545,
+          "f1": 0.61,
+          "fpr": 0.471,
+          "mean_latency_ms": 0.3742
+        },
+        {
+          "episode_id": "ep_disk_failing",
+          "evaluated_samples": 50,
+          "positives": 35,
+          "tp": 35,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 0.5421
+        },
+        {
+          "episode_id": "ep_thermal_noise_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 1,
+          "tn": 49,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "fpr": 0.02,
+          "mean_latency_ms": 0.5056
+        }
+      ]
+    },
+    "isolation_forest": {
+      "detector": "isolation_forest",
+      "is_live_detector": false,
+      "total_evaluated_samples": 450,
+      "applicable": true,
+      "precision": 0.6818,
+      "recall": 0.2557,
+      "f1": 0.3719,
+      "accuracy": 0.6622,
+      "false_positive_rate": 0.0766,
+      "roc_auc": 0.6941,
+      "confusion_matrix": {
+        "tp": 45,
+        "fp": 21,
+        "tn": 253,
+        "fn": 131
+      },
+      "inference_latency_ms": {
+        "mean_ms": 10.7633,
+        "p95_ms": 11.9326,
+        "total_ms": 4843.499
+      },
+      "mean_detection_delay_steps": 0.67,
+      "mean_detection_lead_steps": 0.0,
+      "fault_episodes_detected": 3,
+      "fault_episodes_total": 6,
+      "with_2_sample_confirmation": {
+        "rule": "alert only after 2 consecutive anomalous samples",
+        "precision": 0.8421,
+        "recall": 0.1818,
+        "f1": 0.2991,
+        "false_positive_rate": 0.0219,
+        "confusion_matrix": {
+          "tp": 32,
+          "fp": 6,
+          "tn": 268,
+          "fn": 144
+        }
+      },
+      "per_episode": [
+        {
+          "episode_id": "ep_normal_diurnal",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 1,
+          "tn": 49,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "fpr": 0.02,
+          "mean_latency_ms": 10.7439
+        },
+        {
+          "episode_id": "ep_memory_leak",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 0,
+          "fp": 0,
+          "tn": 19,
+          "fn": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 9.6904
+        },
+        {
+          "episode_id": "ep_cpu_spike_storm",
+          "evaluated_samples": 50,
+          "positives": 25,
+          "tp": 17,
+          "fp": 1,
+          "tn": 24,
+          "fn": 8,
+          "precision": 0.944,
+          "recall": 0.68,
+          "f1": 0.791,
+          "fpr": 0.04,
+          "mean_latency_ms": 10.0394
+        },
+        {
+          "episode_id": "ep_disk_fill",
+          "evaluated_samples": 50,
+          "positives": 31,
+          "tp": 0,
+          "fp": 0,
+          "tn": 19,
+          "fn": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 10.4092
+        },
+        {
+          "episode_id": "ep_noisy_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 19,
+          "tn": 31,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "fpr": 0.38,
+          "mean_latency_ms": 12.2609
+        },
+        {
+          "episode_id": "ep_host_vm_contention",
+          "evaluated_samples": 50,
+          "positives": 21,
+          "tp": 21,
+          "fp": 0,
+          "tn": 29,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 10.5014
+        },
+        {
+          "episode_id": "ep_cooling_failure",
+          "evaluated_samples": 50,
+          "positives": 33,
+          "tp": 7,
+          "fp": 0,
+          "tn": 17,
+          "fn": 26,
+          "precision": 1.0,
+          "recall": 0.212,
+          "f1": 0.35,
+          "fpr": 0.0,
+          "mean_latency_ms": 10.2713
+        },
+        {
+          "episode_id": "ep_disk_failing",
+          "evaluated_samples": 50,
+          "positives": 35,
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 35,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 12.1036
+        },
+        {
+          "episode_id": "ep_thermal_noise_harmless",
+          "evaluated_samples": 50,
+          "positives": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 50,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "mean_latency_ms": 10.8499
+        }
+      ]
+    }
+  },
+  "forecasting": {
+    "cpu_mae": 5.705,
+    "cpu_rmse": 13.467,
+    "ram_mae": 1.941,
+    "ram_rmse": 4.909,
+    "brier_score": 0.0447,
+    "breach_events": 237,
+    "total_forecasts": 3537,
+    "observed_breach_frequency": 0.067,
+    "mean_predicted_breach_prob": 0.054,
+    "calibration_bins": [
+      {
+        "range": "[0.0, 0.2]",
+        "count": 3315,
+        "breach_events": 98,
+        "mean_predicted_prob": 0.0113,
+        "empirical_breach_rate": 0.0296
+      },
+      {
+        "range": "[0.2, 0.5]",
+        "count": 43,
+        "breach_events": 32,
+        "mean_predicted_prob": 0.3563,
+        "empirical_breach_rate": 0.7442
+      },
+      {
+        "range": "[0.5, 0.8]",
+        "count": 101,
+        "breach_events": 65,
+        "mean_predicted_prob": 0.6791,
+        "empirical_breach_rate": 0.6436
+      },
+      {
+        "range": "[0.8, 1.0]",
+        "count": 78,
+        "breach_events": 42,
+        "mean_predicted_prob": 0.8948,
+        "empirical_breach_rate": 0.5385
+      }
+    ],
+    "by_horizon": {
+      "1_steps": {
+        "steps_ahead": 1,
+        "approx_seconds_ahead": 5,
+        "cpu_mae": 5.705,
+        "cpu_rmse": 13.467,
+        "ram_mae": 1.941,
+        "ram_rmse": 4.909,
+        "disk_mae": 0.333,
+        "forecast_count": 1323,
+        "breach_events": 79,
+        "observed_breach_frequency": 0.0597,
+        "mean_predicted_breach_prob": 0.0505,
+        "brier_score": 0.0241
+      },
+      "6_steps": {
+        "steps_ahead": 6,
+        "approx_seconds_ahead": 30,
+        "cpu_mae": 9.97,
+        "cpu_rmse": 21.232,
+        "ram_mae": 3.766,
+        "ram_rmse": 9.192,
+        "disk_mae": 0.66,
+        "forecast_count": 1188,
+        "breach_events": 79,
+        "observed_breach_frequency": 0.0665,
+        "mean_predicted_breach_prob": 0.0565,
+        "brier_score": 0.0466
+      },
+      "12_steps": {
+        "steps_ahead": 12,
+        "approx_seconds_ahead": 60,
+        "cpu_mae": 13.357,
+        "cpu_rmse": 25.797,
+        "ram_mae": 6.002,
+        "ram_rmse": 13.737,
+        "disk_mae": 1.154,
+        "forecast_count": 1026,
+        "breach_events": 79,
+        "observed_breach_frequency": 0.077,
+        "mean_predicted_breach_prob": 0.0557,
+        "brier_score": 0.0692
+      }
+    }
+  },
+  "per_scenario": [
+    {
+      "episode_id": "ep_normal_diurnal",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 50,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 0.521
+    },
+    {
+      "episode_id": "ep_memory_leak",
+      "evaluated_samples": 50,
+      "positives": 31,
+      "tp": 12,
+      "fp": 7,
+      "tn": 12,
+      "fn": 19,
+      "precision": 0.632,
+      "recall": 0.387,
+      "f1": 0.48,
+      "fpr": 0.368,
+      "mean_latency_ms": 0.5509
+    },
+    {
+      "episode_id": "ep_cpu_spike_storm",
+      "evaluated_samples": 50,
+      "positives": 25,
+      "tp": 25,
+      "fp": 0,
+      "tn": 25,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 0.431
+    },
+    {
+      "episode_id": "ep_disk_fill",
+      "evaluated_samples": 50,
+      "positives": 31,
+      "tp": 13,
+      "fp": 6,
+      "tn": 13,
+      "fn": 18,
+      "precision": 0.684,
+      "recall": 0.419,
+      "f1": 0.52,
+      "fpr": 0.316,
+      "mean_latency_ms": 0.2371
+    },
+    {
+      "episode_id": "ep_noisy_harmless",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 2,
+      "tn": 48,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0,
+      "fpr": 0.04,
+      "mean_latency_ms": 0.2559
+    },
+    {
+      "episode_id": "ep_host_vm_contention",
+      "evaluated_samples": 50,
+      "positives": 21,
+      "tp": 20,
+      "fp": 0,
+      "tn": 29,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.952,
+      "f1": 0.976,
+      "fpr": 0.0,
+      "mean_latency_ms": 0.2785
+    },
+    {
+      "episode_id": "ep_cooling_failure",
+      "evaluated_samples": 50,
+      "positives": 33,
+      "tp": 18,
+      "fp": 8,
+      "tn": 9,
+      "fn": 15,
+      "precision": 0.692,
+      "recall": 0.545,
+      "f1": 0.61,
+      "fpr": 0.471,
+      "mean_latency_ms": 0.3742
+    },
+    {
+      "episode_id": "ep_disk_failing",
+      "evaluated_samples": 50,
+      "positives": 35,
+      "tp": 35,
+      "fp": 0,
+      "tn": 15,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 0.5421
+    },
+    {
+      "episode_id": "ep_thermal_noise_harmless",
+      "evaluated_samples": 50,
+      "positives": 0,
+      "tp": 0,
+      "fp": 1,
+      "tn": 49,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0,
+      "fpr": 0.02,
+      "mean_latency_ms": 0.5056
+    }
+  ],
+  "limitations": [
+    "Primary synthetic benchmark uses data_source=SIMULATED episodes, not unlabelled production workloads.",
+    "Live ingestion currently runs thresholds+rolling_baseline; Isolation Forest is evaluated offline side-by-side and not reported as live performance.",
+    "Episodes 1-6 carry no temperature/fan/disk-error sensors (VM-like); episodes 7-9 add hardware sensors.",
+    "Static physical thresholds are marked not applicable on anonymized [0,1]-normalized datasets such as SMD."
+  ],
+  "external_datasets": {
+    "smd": {
+      "status": "evaluated",
+      "data_source": "EXTERNAL_BENCHMARK",
+      "episodes": 2,
+      "live_detector": "thresholds_and_rolling_baseline",
+      "total_evaluated_samples": 52173,
+      "total_positives": 3864,
+      "detectors": {
+        "static_thresholds": {
+          "detector": "static_thresholds",
+          "is_live_detector": false,
+          "applicable": false,
+          "status": "not_applicable",
+          "reason": "Static physical thresholds (CPU/RAM/Disk %, Temp C, I/O errors) are not applicable to anonymized [0,1]-normalized features without physical unit semantics."
+        },
+        "thresholds_and_rolling_baseline": {
+          "detector": "thresholds_and_rolling_baseline",
+          "is_live_detector": true,
+          "total_evaluated_samples": 52173,
+          "applicable": true,
+          "precision": 0.2052,
+          "recall": 0.1568,
+          "f1": 0.1778,
+          "accuracy": 0.8926,
+          "false_positive_rate": 0.0486,
+          "roc_auc": 0.6802,
+          "confusion_matrix": {
+            "tp": 606,
+            "fp": 2347,
+            "tn": 45962,
+            "fn": 3258
+          },
+          "inference_latency_ms": {
+            "mean_ms": 3.0028,
+            "p95_ms": 5.0499,
+            "total_ms": 156664.024
+          },
+          "mean_detection_delay_steps": 0.0,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 2,
+          "fault_episodes_total": 2,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.2513,
+            "recall": 0.0968,
+            "f1": 0.1398,
+            "false_positive_rate": 0.0231,
+            "confusion_matrix": {
+              "tp": 374,
+              "fp": 1114,
+              "tn": 47195,
+              "fn": 3490
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "smd_machine-1-1",
+              "evaluated_samples": 28479,
+              "positives": 2694,
+              "tp": 397,
+              "fp": 832,
+              "tn": 24953,
+              "fn": 2297,
+              "precision": 0.323,
+              "recall": 0.147,
+              "f1": 0.202,
+              "fpr": 0.032,
+              "mean_latency_ms": 2.5539
+            },
+            {
+              "episode_id": "smd_machine-2-1",
+              "evaluated_samples": 23694,
+              "positives": 1170,
+              "tp": 209,
+              "fp": 1515,
+              "tn": 21009,
+              "fn": 961,
+              "precision": 0.121,
+              "recall": 0.179,
+              "f1": 0.144,
+              "fpr": 0.067,
+              "mean_latency_ms": 3.5423
+            }
+          ],
+          "note": "Static physical thresholds do not apply to anonymized [0,1] features; this result reflects the rolling-baseline z-score component only."
+        },
+        "isolation_forest": {
+          "detector": "isolation_forest",
+          "is_live_detector": false,
+          "total_evaluated_samples": 52173,
+          "applicable": true,
+          "precision": 0.1083,
+          "recall": 0.8015,
+          "f1": 0.1908,
+          "accuracy": 0.4966,
+          "false_positive_rate": 0.5278,
+          "roc_auc": 0.6274,
+          "confusion_matrix": {
+            "tp": 3097,
+            "fp": 25497,
+            "tn": 22812,
+            "fn": 767
+          },
+          "inference_latency_ms": {
+            "mean_ms": 19.2925,
+            "p95_ms": 23.2106,
+            "total_ms": 1929.254
+          },
+          "mean_detection_delay_steps": 0.0,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 2,
+          "fault_episodes_total": 2,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.1123,
+            "recall": 0.7469,
+            "f1": 0.1953,
+            "false_positive_rate": 0.4721,
+            "confusion_matrix": {
+              "tp": 2886,
+              "fp": 22809,
+              "tn": 25500,
+              "fn": 978
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "smd_machine-1-1",
+              "evaluated_samples": 28479,
+              "positives": 2694,
+              "tp": 2620,
+              "fp": 21805,
+              "tn": 3980,
+              "fn": 74,
+              "precision": 0.107,
+              "recall": 0.973,
+              "f1": 0.193,
+              "fpr": 0.846,
+              "mean_latency_ms": 19.0141
+            },
+            {
+              "episode_id": "smd_machine-2-1",
+              "evaluated_samples": 23694,
+              "positives": 1170,
+              "tp": 477,
+              "fp": 3692,
+              "tn": 18832,
+              "fn": 693,
+              "precision": 0.114,
+              "recall": 0.408,
+              "f1": 0.179,
+              "fpr": 0.164,
+              "mean_latency_ms": 19.571
+            }
+          ]
+        }
+      }
+    },
+    "nab": {
+      "status": "evaluated",
+      "data_source": "EXTERNAL_BENCHMARK",
+      "episodes": 3,
+      "skipped_incompatible": [],
+      "live_detector": "thresholds_and_rolling_baseline",
+      "total_evaluated_samples": 10281,
+      "total_positives": 1209,
+      "detectors": {
+        "static_thresholds": {
+          "detector": "static_thresholds",
+          "is_live_detector": false,
+          "total_evaluated_samples": 10281,
+          "applicable": true,
+          "precision": 0.3333,
+          "recall": 0.0008,
+          "f1": 0.0017,
+          "accuracy": 0.8823,
+          "false_positive_rate": 0.0002,
+          "roc_auc": 0.5304,
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 2,
+            "tn": 9070,
+            "fn": 1208
+          },
+          "inference_latency_ms": {
+            "mean_ms": 0.0105,
+            "p95_ms": 0.021,
+            "total_ms": 108.287
+          },
+          "mean_detection_delay_steps": 1433.0,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 1,
+          "fault_episodes_total": 3,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 9072,
+              "fn": 1209
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "nab_ec2_cpu_utilization_24ae8d",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 0,
+              "fp": 0,
+              "tn": 3025,
+              "fn": 402,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "mean_latency_ms": 0.0075
+            },
+            {
+              "episode_id": "nab_ec2_cpu_utilization_fe7f93",
+              "evaluated_samples": 3427,
+              "positives": 405,
+              "tp": 1,
+              "fp": 2,
+              "tn": 3020,
+              "fn": 404,
+              "precision": 0.333,
+              "recall": 0.002,
+              "f1": 0.005,
+              "fpr": 0.001,
+              "mean_latency_ms": 0.0153
+            },
+            {
+              "episode_id": "nab_rds_cpu_utilization_cc0c53",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 0,
+              "fp": 0,
+              "tn": 3025,
+              "fn": 402,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "mean_latency_ms": 0.0088
+            }
+          ]
+        },
+        "thresholds_and_rolling_baseline": {
+          "detector": "thresholds_and_rolling_baseline",
+          "is_live_detector": true,
+          "total_evaluated_samples": 10281,
+          "applicable": true,
+          "precision": 0.3028,
+          "recall": 0.0356,
+          "f1": 0.0637,
+          "accuracy": 0.877,
+          "false_positive_rate": 0.0109,
+          "roc_auc": 0.5247,
+          "confusion_matrix": {
+            "tp": 43,
+            "fp": 99,
+            "tn": 8973,
+            "fn": 1166
+          },
+          "inference_latency_ms": {
+            "mean_ms": 0.1927,
+            "p95_ms": 0.302,
+            "total_ms": 1980.654
+          },
+          "mean_detection_delay_steps": 77.5,
+          "mean_detection_lead_steps": 1378.0,
+          "fault_episodes_detected": 2,
+          "fault_episodes_total": 3,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.3718,
+            "recall": 0.024,
+            "f1": 0.0451,
+            "false_positive_rate": 0.0054,
+            "confusion_matrix": {
+              "tp": 29,
+              "fp": 49,
+              "tn": 9023,
+              "fn": 1180
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "nab_ec2_cpu_utilization_24ae8d",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 0,
+              "fp": 0,
+              "tn": 3025,
+              "fn": 402,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "mean_latency_ms": 0.1947
+            },
+            {
+              "episode_id": "nab_ec2_cpu_utilization_fe7f93",
+              "evaluated_samples": 3427,
+              "positives": 405,
+              "tp": 30,
+              "fp": 99,
+              "tn": 2923,
+              "fn": 375,
+              "precision": 0.233,
+              "recall": 0.074,
+              "f1": 0.112,
+              "fpr": 0.033,
+              "mean_latency_ms": 0.1949
+            },
+            {
+              "episode_id": "nab_rds_cpu_utilization_cc0c53",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 13,
+              "fp": 0,
+              "tn": 3025,
+              "fn": 389,
+              "precision": 1.0,
+              "recall": 0.032,
+              "f1": 0.063,
+              "fpr": 0.0,
+              "mean_latency_ms": 0.1883
+            }
+          ]
+        },
+        "isolation_forest": {
+          "detector": "isolation_forest",
+          "is_live_detector": false,
+          "total_evaluated_samples": 10281,
+          "applicable": true,
+          "precision": 0.2595,
+          "recall": 0.3176,
+          "f1": 0.2856,
+          "accuracy": 0.8132,
+          "false_positive_rate": 0.1208,
+          "roc_auc": 0.5698,
+          "confusion_matrix": {
+            "tp": 384,
+            "fp": 1096,
+            "tn": 7976,
+            "fn": 825
+          },
+          "inference_latency_ms": {
+            "mean_ms": 7.6096,
+            "p95_ms": 10.095,
+            "total_ms": 1141.434
+          },
+          "mean_detection_delay_steps": 28.67,
+          "mean_detection_lead_steps": 1371.0,
+          "fault_episodes_detected": 3,
+          "fault_episodes_total": 3,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.2882,
+            "recall": 0.2978,
+            "f1": 0.2929,
+            "false_positive_rate": 0.098,
+            "confusion_matrix": {
+              "tp": 360,
+              "fp": 889,
+              "tn": 8183,
+              "fn": 849
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "nab_ec2_cpu_utilization_24ae8d",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 28,
+              "fp": 173,
+              "tn": 2852,
+              "fn": 374,
+              "precision": 0.139,
+              "recall": 0.07,
+              "f1": 0.093,
+              "fpr": 0.057,
+              "mean_latency_ms": 7.8094
+            },
+            {
+              "episode_id": "nab_ec2_cpu_utilization_fe7f93",
+              "evaluated_samples": 3427,
+              "positives": 405,
+              "tp": 50,
+              "fp": 216,
+              "tn": 2806,
+              "fn": 355,
+              "precision": 0.188,
+              "recall": 0.123,
+              "f1": 0.149,
+              "fpr": 0.071,
+              "mean_latency_ms": 7.3322
+            },
+            {
+              "episode_id": "nab_rds_cpu_utilization_cc0c53",
+              "evaluated_samples": 3427,
+              "positives": 402,
+              "tp": 306,
+              "fp": 707,
+              "tn": 2318,
+              "fn": 96,
+              "precision": 0.302,
+              "recall": 0.761,
+              "f1": 0.433,
+              "fpr": 0.234,
+              "mean_latency_ms": 7.6871
+            }
+          ]
+        }
+      }
+    },
+    "windows_telemetry": {
+      "status": "evaluated",
+      "data_source": "REAL",
+      "episodes": 1,
+      "available_features": [
+        "cpu_percent",
+        "ram_percent",
+        "disk_percent",
+        "net_sent_per_sec",
+        "net_recv_per_sec"
+      ],
+      "unavailable_features": [
+        "load_avg_1m",
+        "temperature_c",
+        "disk_io_errors"
+      ],
+      "live_detector": "thresholds_and_rolling_baseline",
+      "total_evaluated_samples": 16,
+      "total_positives": 12,
+      "detectors": {
+        "static_thresholds": {
+          "detector": "static_thresholds",
+          "is_live_detector": false,
+          "total_evaluated_samples": 16,
+          "applicable": true,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "accuracy": 0.75,
+          "false_positive_rate": 1.0,
+          "roc_auc": 1.0,
+          "confusion_matrix": {
+            "tp": 12,
+            "fp": 4,
+            "tn": 0,
+            "fn": 0
+          },
+          "inference_latency_ms": {
+            "mean_ms": 0.0161,
+            "p95_ms": 0.0268,
+            "total_ms": 0.257
+          },
+          "mean_detection_delay_steps": 0.0,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 1,
+          "fault_episodes_total": 1,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.7333,
+            "recall": 0.9167,
+            "f1": 0.8148,
+            "false_positive_rate": 1.0,
+            "confusion_matrix": {
+              "tp": 11,
+              "fp": 4,
+              "tn": 0,
+              "fn": 1
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "win_windows_stress_fixture",
+              "evaluated_samples": 16,
+              "positives": 12,
+              "tp": 12,
+              "fp": 4,
+              "tn": 0,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.857,
+              "fpr": 1.0,
+              "mean_latency_ms": 0.0161
+            }
+          ]
+        },
+        "thresholds_and_rolling_baseline": {
+          "detector": "thresholds_and_rolling_baseline",
+          "is_live_detector": true,
+          "total_evaluated_samples": 16,
+          "applicable": true,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "accuracy": 0.75,
+          "false_positive_rate": 1.0,
+          "roc_auc": 0.9167,
+          "confusion_matrix": {
+            "tp": 12,
+            "fp": 4,
+            "tn": 0,
+            "fn": 0
+          },
+          "inference_latency_ms": {
+            "mean_ms": 0.3148,
+            "p95_ms": 0.3668,
+            "total_ms": 5.037
+          },
+          "mean_detection_delay_steps": 0.0,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 1,
+          "fault_episodes_total": 1,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.7333,
+            "recall": 0.9167,
+            "f1": 0.8148,
+            "false_positive_rate": 1.0,
+            "confusion_matrix": {
+              "tp": 11,
+              "fp": 4,
+              "tn": 0,
+              "fn": 1
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "win_windows_stress_fixture",
+              "evaluated_samples": 16,
+              "positives": 12,
+              "tp": 12,
+              "fp": 4,
+              "tn": 0,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.857,
+              "fpr": 1.0,
+              "mean_latency_ms": 0.3148
+            }
+          ]
+        },
+        "isolation_forest": {
+          "detector": "isolation_forest",
+          "is_live_detector": false,
+          "total_evaluated_samples": 16,
+          "applicable": true,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.25,
+          "false_positive_rate": 0.0,
+          "roc_auc": 0.9792,
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 12
+          },
+          "inference_latency_ms": {
+            "mean_ms": 16.6983,
+            "p95_ms": 45.9682,
+            "total_ms": 267.174
+          },
+          "mean_detection_delay_steps": null,
+          "mean_detection_lead_steps": 0.0,
+          "fault_episodes_detected": 0,
+          "fault_episodes_total": 1,
+          "with_2_sample_confirmation": {
+            "rule": "alert only after 2 consecutive anomalous samples",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 4,
+              "fn": 12
+            }
+          },
+          "per_episode": [
+            {
+              "episode_id": "win_windows_stress_fixture",
+              "evaluated_samples": 16,
+              "positives": 12,
+              "tp": 0,
+              "fp": 0,
+              "tn": 4,
+              "fn": 12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "mean_latency_ms": 16.6983
+            }
+          ]
+        }
+      }
+    }
+  },
+  "incident_retrieval": {
+    "reference_corpus_size": 240,
+    "reference_seed": 2026,
+    "heldout_corpus_size": 90,
+    "heldout_seed": 9091,
+    "leakage_guard": "Separate RNG seed (9091 vs 2026) + disjoint IDs + exclude_ids enforcement",
+    "k": 5,
+    "current_65_35": {
+      "jaccard_weight": 0.65,
+      "numeric_weight": 0.35,
+      "is_current_config": true,
+      "top_1_accuracy": 1.0,
+      "top_3_hit_rate": 1.0,
+      "top_5_hit_rate": 1.0,
+      "vote_top_1_accuracy": 1.0,
+      "mrr": 1.0
+    },
+    "best_in_sweep": {
+      "jaccard_weight": 1.0,
+      "numeric_weight": 0.0,
+      "is_current_config": false,
+      "top_1_accuracy": 1.0,
+      "top_3_hit_rate": 1.0,
+      "top_5_hit_rate": 1.0,
+      "vote_top_1_accuracy": 1.0,
+      "mrr": 1.0
+    },
+    "weighting_sweep": [
+      {
+        "jaccard_weight": 1.0,
+        "numeric_weight": 0.0,
+        "is_current_config": false,
+        "top_1_accuracy": 1.0,
+        "top_3_hit_rate": 1.0,
+        "top_5_hit_rate": 1.0,
+        "vote_top_1_accuracy": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "jaccard_weight": 0.8,
+        "numeric_weight": 0.2,
+        "is_current_config": false,
+        "top_1_accuracy": 1.0,
+        "top_3_hit_rate": 1.0,
+        "top_5_hit_rate": 1.0,
+        "vote_top_1_accuracy": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "jaccard_weight": 0.65,
+        "numeric_weight": 0.35,
+        "is_current_config": true,
+        "top_1_accuracy": 1.0,
+        "top_3_hit_rate": 1.0,
+        "top_5_hit_rate": 1.0,
+        "vote_top_1_accuracy": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "jaccard_weight": 0.5,
+        "numeric_weight": 0.5,
+        "is_current_config": false,
+        "top_1_accuracy": 1.0,
+        "top_3_hit_rate": 1.0,
+        "top_5_hit_rate": 1.0,
+        "vote_top_1_accuracy": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "jaccard_weight": 0.35,
+        "numeric_weight": 0.65,
+        "is_current_config": false,
+        "top_1_accuracy": 1.0,
+        "top_3_hit_rate": 1.0,
+        "top_5_hit_rate": 1.0,
+        "vote_top_1_accuracy": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "jaccard_weight": 0.0,
+        "numeric_weight": 1.0,
+        "is_current_config": false,
+        "top_1_accuracy": 0.9,
+        "top_3_hit_rate": 0.9556,
+        "top_5_hit_rate": 0.9778,
+        "vote_top_1_accuracy": 0.9222,
+        "mrr": 0.9315
+      }
+    ]
+  },
+  "investigation_layer": {
+    "deterministic_fallback": {
+      "total_scenarios": 9,
+      "root_cause_match_rate": 0.8889,
+      "matches": 8,
+      "per_scenario": [
+        {
+          "scenario": "cooling_failure",
+          "target": "sim-db-01",
+          "expected": [
+            "cooling_failure"
+          ],
+          "predicted": "cooling_failure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "fan_failure",
+          "target": "sim-web-01",
+          "expected": [
+            "fan_failure"
+          ],
+          "predicted": "fan_failure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "disk_failing",
+          "target": "sim-worker-01",
+          "expected": [
+            "disk_failing"
+          ],
+          "predicted": "disk_failing",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "cpu_saturation",
+          "target": "sim-api-01",
+          "expected": [
+            "cpu_saturation"
+          ],
+          "predicted": "cpu_saturation",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "memory_leak",
+          "target": "sim-cache-01",
+          "expected": [
+            "memory_pressure",
+            "memory_leak"
+          ],
+          "predicted": "memory_pressure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "disk_pressure",
+          "target": "sim-worker-01",
+          "expected": [
+            "disk_pressure"
+          ],
+          "predicted": "disk_pressure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "network_congestion",
+          "target": "sim-web-01",
+          "expected": [
+            "network_congestion"
+          ],
+          "predicted": "healthy",
+          "matched": false,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "cascading_db_slowdown",
+          "target": "sim-db-01",
+          "expected": [
+            "cascading_db_slowdown"
+          ],
+          "predicted": "cascading_db_slowdown",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        },
+        {
+          "scenario": "healthy",
+          "target": "sim-web-01",
+          "expected": [
+            "healthy"
+          ],
+          "predicted": "healthy",
+          "matched": true,
+          "analysis_method": "deterministic_fallback"
+        }
+      ]
+    },
+    "validation_logic_tests": {
+      "label": "validation_logic_tests (mocked; NOT a measure of real LLM accuracy)",
+      "total_cases": 4,
+      "passed_cases": 4,
+      "cases": [
+        {
+          "case": "valid_grounded_json",
+          "passed": true
+        },
+        {
+          "case": "hallucinated_tool_ref_rejected",
+          "passed": true
+        },
+        {
+          "case": "malformed_json_rejected",
+          "passed": true
+        },
+        {
+          "case": "api_rate_limit_triggers_fallback",
+          "passed": true
+        }
+      ]
+    },
+    "live_llm": {
+      "status": "llm_unavailable_all_fallback",
+      "llm_answered_scenarios": 0,
+      "analysis_errors": [
+        "api_or_loop_error (BadRequestError)",
+        "rate_limit (RateLimitError)"
+      ],
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "temperature": 0.1,
+      "recorded_at": "2026-12-10T18:38:24.823461+00:00",
+      "total_scenarios": 9,
+      "root_cause_match_rate": 0.8889,
+      "llm_only_match_rate": null,
+      "fallback_trigger_rate": 1.0,
+      "evidence_validation_failure_rate": 0.0,
+      "per_scenario": [
+        {
+          "scenario": "cooling_failure",
+          "target": "sim-db-01",
+          "expected": [
+            "cooling_failure"
+          ],
+          "predicted": "cooling_failure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "api_or_loop_error (BadRequestError)",
+          "confidence": 0.97,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "find_similar_incidents",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "fan_failure",
+          "target": "sim-web-01",
+          "expected": [
+            "fan_failure"
+          ],
+          "predicted": "fan_failure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.959,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "disk_failing",
+          "target": "sim-worker-01",
+          "expected": [
+            "disk_failing"
+          ],
+          "predicted": "disk_failing",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.97,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "cpu_saturation",
+          "target": "sim-api-01",
+          "expected": [
+            "cpu_saturation"
+          ],
+          "predicted": "cpu_saturation",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.929,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "memory_leak",
+          "target": "sim-cache-01",
+          "expected": [
+            "memory_pressure",
+            "memory_leak"
+          ],
+          "predicted": "memory_pressure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.918,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "disk_pressure",
+          "target": "sim-worker-01",
+          "expected": [
+            "disk_pressure"
+          ],
+          "predicted": "disk_pressure",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.899,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "find_similar_incidents",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "network_congestion",
+          "target": "sim-web-01",
+          "expected": [
+            "network_congestion"
+          ],
+          "predicted": "healthy",
+          "matched": false,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.95,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "find_similar_incidents",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "cascading_db_slowdown",
+          "target": "sim-db-01",
+          "expected": [
+            "cascading_db_slowdown"
+          ],
+          "predicted": "cascading_db_slowdown",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "rate_limit (RateLimitError)",
+          "confidence": 0.958,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        },
+        {
+          "scenario": "healthy",
+          "target": "sim-web-01",
+          "expected": [
+            "healthy"
+          ],
+          "predicted": "healthy",
+          "matched": true,
+          "analysis_method": "deterministic_fallback",
+          "fallback_triggered": true,
+          "evidence_validation_failed": false,
+          "analysis_error": "api_or_loop_error (BadRequestError)",
+          "confidence": 0.95,
+          "llm_narrative": null,
+          "tools_used": [
+            "get_machine_snapshot",
+            "get_rack_status",
+            "get_dependency_impact",
+            "get_cross_machine_correlations",
+            "find_similar_incidents",
+            "lookup_runbook"
+          ]
+        }
+      ]
+    }
+  }
+}

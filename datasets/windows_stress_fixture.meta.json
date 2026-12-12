@@ -1,0 +1,13 @@
+{
+  "collected_at": "2026-12-10T18:14:14.968768+00:00",
+  "interrupted": false,
+  "sample_count": 38,
+  "baseline_samples": 22,
+  "stress_samples": 12,
+  "recovery_samples": 4,
+  "stress_start": "2026-12-10T18:13:44.408428+00:00",
+  "stress_end": "2026-12-10T18:14:04.735175+00:00",
+  "cpu_workers": 4,
+  "memory_mb_allocated": 256,
+  "interval_seconds": 0.5
+}
